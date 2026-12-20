@@ -1,21 +1,24 @@
 ## @108apps / Shadowrocket Ultra
 
 This repository contains Shadowrocket routing rules, DNS settings, and technical documentation
-for network research and administration. It does not provide network access services or subscriptions.
+for network research and administration.<br>
+It does not provide network access services or subscriptions.
 
-The [production profile](build/108apps-geo-prod.conf) uses the first matching rule
-to route connections directly, forward them through a user-configured proxy, or reject them.
+The production profile uses the first matching rule
+to route connections directly, forward them through a user-configured proxy, or reject them.<br>
 Unmatched connections use the proxy (`FINAL,PROXY`).
 
-[Raw configuration][profile] · [Included rules](build/sr_ru_extended.conf)
+— [108apps-geo-prod.conf][profile] production profile.<br>
+— [108apps-extended.conf][extension] extended profile, import separately.
 
 [profile]: https://raw.githubusercontent.com/108apps/shadowrocket-ultra/refs/heads/main/build/108apps-geo-prod.conf
+[extension]: https://raw.githubusercontent.com/108apps/shadowrocket-ultra/refs/heads/main/build/108apps-extended.conf
 
 ### Experimental
 
 These experimental configurations may be unstable.<br>
 — 108apps-geo-develop.conf (develop-next);<br>
-— 108apps-geo-blocked.conf (unstable).
+— (draft)108apps-geo-blocked.conf (unstable).
 
 ### Sources
 
