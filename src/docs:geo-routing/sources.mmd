@@ -1,0 +1,45 @@
+flowchart TD
+    subgraph SOURCE["① Источники данных"]
+        V["V2Fly DLC<br/>Домены сервисов"]
+        I["IPinfo Lite<br/>Геолокация IP"]
+        M["MaxMind GeoLite2"]
+        R["RunetFreedom<br/>Специфика РФ"]
+        A["AntiFilter / Re:filter<br/>Блокировки РФ"]
+        Z["zerikc/router"]
+    end
+
+    subgraph BUILD["② Подготовка правил"]
+        X["XTLS / Xray-rules-dat"]
+        S["Surge Geosite"]
+        P["Зеркало P3TERX/GeoLite.mmdb"]
+    end
+
+    subgraph CLIENTS["③ Потребители"]
+        SR["Shadowrocket"]
+        KE["KeeneticOS 5.2.2"]
+        UI["3x-ui / Xray"]
+    end
+
+    V --> X
+    I --> X
+    R --> X
+    A --> X
+
+    V --> S
+    M --> P
+
+    S -->|"RULE-SET"| SR
+    P -->|"Country и ASN (MMDB)"| SR
+    Z -->|"Готовые TXT и BAT"| KE
+    X -->|"geoip.dat / geosite.dat"| UI
+
+    style V fill:#dbeafe,stroke:#2563eb,color:#172554
+    style M fill:#dbeafe,stroke:#2563eb,color:#172554
+    style I fill:#dbeafe,stroke:#2563eb,color:#172554
+    style R fill:#dbeafe,stroke:#2563eb,color:#172554
+    style A fill:#dbeafe,stroke:#2563eb,color:#172554
+    style Z fill:#dbeafe,stroke:#2563eb,color:#172554
+    style X fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style SR fill:#fef3c7,stroke:#d97706,color:#78350f
+    style KE fill:#fef3c7,stroke:#d97706,color:#78350f
+    style UI fill:#fef3c7,stroke:#d97706,color:#78350f

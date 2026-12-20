@@ -1,0 +1,26 @@
+flowchart TD
+    V["V2Fly/domain-list-community"]
+
+    D["google-deepmind"]
+    C["anthropic"]
+
+    V --> D
+    V --> C
+
+    D --> S["Surge Geosite"]
+    C --> S
+
+    Z["zerikc/router"] --> T["google.txt и claude.txt"]
+
+    D --> X["XTLS / geosite.dat"]
+    C --> X
+
+    S --> SR["Shadowrocket<br/>RULE-SET"]
+    T --> KE["Keenetic<br/>Маршруты DNS"]
+    X --> UI["3x-ui<br/>geosite:category"]
+
+    style V fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style Z fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style SR fill:#dbeafe,stroke:#2563eb,color:#172554
+    style KE fill:#dbeafe,stroke:#2563eb,color:#172554
+    style UI fill:#dbeafe,stroke:#2563eb,color:#172554
