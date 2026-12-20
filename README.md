@@ -1,16 +1,13 @@
 ## @108apps / Shadowrocket Ultra
 
-`build/108apps-geo-prod.conf`
+This repository contains Shadowrocket routing rules, DNS settings, and technical documentation
+for network research and administration. It does not provide network access services or subscriptions.
 
-🌿 DNS leaks have been fixed.<br>
-🌿 This repository does not include an internet accelerator.
+The [production profile](build/108apps-geo-prod.conf) uses the first matching rule
+to route connections directly, forward them through a user-configured proxy, or reject them.
+Unmatched connections use the proxy (`FINAL,PROXY`).
 
-A profile for everyday use.<br>
-Import it into Shadowrocket.<br>
-Shadowrocket connects directly to most sites and uses your selected accelerator by default for the rest.
-
-**[↓ Download][profile]** · [View settings](build/108apps-geo-prod.conf)
-
+[Raw configuration][profile] · [Included rules](build/sr_ru_extended.conf)
 
 [profile]: https://raw.githubusercontent.com/108apps/shadowrocket-ultra/refs/heads/main/build/108apps-geo-prod.conf
 
@@ -20,19 +17,11 @@ These experimental configurations may be unstable.<br>
 — 108apps-geo-develop.conf (develop-next);<br>
 — 108apps-geo-blocked.conf (unstable).
 
-### Recommended resources
+### Sources
 
-> [!TIP]
-> **New to Shadowrocket?** Start with [Misha Tugushev’s step-by-step guide][setup-guide].
-> It walks you through setup on Apple devices and explains how Shadowrocket decides
-> which connections go through a proxy and which go directly to the destination.
+The production profile is based on work by
+[misha-tgshv][misha-configs] and [zeklop][zeklop-configs].
 
-**Other Shadowrocket configurations worth exploring**
-
-- [misha-tgshv/shadowrocket-configuration-file][misha-configs] — profiles and routing lists that update automatically.
-- [zeklop/shadowrocket-configs][zeklop-configs] — a simple iOS setup with ad blocking and split tunneling.
-
-[setup-guide]: https://mishatugushev.ru/blog/?go=all/shadowrocket-seamless/
 [misha-configs]: https://github.com/misha-tgshv/shadowrocket-configuration-file
 [zeklop-configs]: https://github.com/zeklop/shadowrocket-configs
 
