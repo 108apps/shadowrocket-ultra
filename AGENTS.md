@@ -47,9 +47,7 @@ Test only on systems you administer or have permission to test.
 
 1. For production and develop, import `build/sr_ru_extended.conf` into Shadowrocket
    under the exact filename `sr_ru_extended.conf`.
-2. Import the edited main profile and disable automatic updates for the test copy.
-   All three profiles use an external `update-url` in `108apps/zeklop-shadowrocket-configs`
-   that can replace local edits.
+2. Import the edited main profile.
 3. In Config mode, check a domain covered by the change and one that reaches the fallback.
    Record DNS results, the matched rule, and the selected route separately.
    For `GEOIP,RU` checks, record the Country database source and version.

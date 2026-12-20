@@ -17,7 +17,7 @@ All three profiles check `REJECT.list` first in `[Rule]`. The first match wins. 
 ### Testing a local copy
 
 1. For Production and Develop, import [sr_ru_extended.conf](build/sr_ru_extended.conf) separately under that exact filename. It adds `DIRECT` rules for individual domains and Xiaomi services.
-2. Import the chosen profile and disable automatic updates for the test copy. All three profiles point `update-url` to `108apps/zeklop-shadowrocket-configs`, so an update can overwrite local changes.
+2. Import the chosen profile.
 3. In Config mode, check a domain covered by a specific rule and one that reaches `FINAL,PROXY`. Record the DNS result, matched rule and selected route separately.
 
 See [connection checks](docs/browserleaks-readme.md) and [routing notes and diagrams](docs/geo-routing/geo-routing.md) (in Russian).
@@ -57,7 +57,7 @@ Shadowrocket Ultra содержит профили 108apps для настрой
 ### Проверка локальной копии
 
 1. Для Production и Develop отдельно импортируйте [sr_ru_extended.conf](build/sr_ru_extended.conf) под этим же именем. Файл добавляет правила `DIRECT` для отдельных доменов и сервисов Xiaomi.
-2. Импортируйте выбранный профиль и отключите автообновление тестовой копии. Во всех трёх профилях `update-url` указывает на репозиторий `108apps/zeklop-shadowrocket-configs`, поэтому обновление может перезаписать локальные изменения.
+2. Импортируйте выбранный профиль.
 3. В режиме Config проверьте домен, для которого задано отдельное правило, и домен, для которого срабатывает `FINAL,PROXY`. Запишите отдельно результат DNS-запроса, сработавшее правило и выбранный маршрут.
 
 См. [проверки соединения](docs/browserleaks-readme.md) и [заметки и схемы маршрутизации](docs/geo-routing/geo-routing.md).
