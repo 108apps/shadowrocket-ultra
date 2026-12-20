@@ -20,6 +20,22 @@ These experimental configurations may be unstable.<br>
 — 108apps-geo-develop.conf (develop-next);<br>
 — 108apps-geo-blocked.conf (unstable).
 
+### Recommended resources
+
+> [!TIP]
+> **New to Shadowrocket?** Start with [Misha Tugushev’s step-by-step guide][setup-guide].
+> It walks you through setup on Apple devices and explains how Shadowrocket decides
+> which connections go through a proxy and which go directly to the destination.
+
+**Other Shadowrocket configurations worth exploring**
+
+- [misha-tgshv/shadowrocket-configuration-file][misha-configs] — profiles and routing lists that update automatically.
+- [zeklop/shadowrocket-configs][zeklop-configs] — a simple iOS setup with ad blocking and split tunneling.
+
+[setup-guide]: https://mishatugushev.ru/blog/?go=all/shadowrocket-seamless/
+[misha-configs]: https://github.com/misha-tgshv/shadowrocket-configuration-file
+[zeklop-configs]: https://github.com/zeklop/shadowrocket-configs
+
 ### Legal information
 
 <details>
