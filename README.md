@@ -2,21 +2,21 @@
 
 `build/108apps-geo-prod.conf`
 
-🌿 Устранены утечки DNS.<br>
-🌿 Ускоритель интернета в данный репозиторий не входит.
+🌿 DNS leaks have been fixed.<br>
+🌿 This repository does not include an internet accelerator.
 
-Профиль для повседневного использования.<br>
-Импортируйте в Shadowrocket.<br>
-Большинство сайтов откроются напрямую, а для остальных по умолчанию будет использоваться выбранный ускоритель.
+A profile for everyday use.<br>
+Import it into Shadowrocket.<br>
+Shadowrocket connects directly to most sites and uses your selected accelerator by default for the rest.
 
-**[↓ Скачать][profile]** · [Посмотреть настройки](build/108apps-geo-prod.conf)
+**[↓ Download][profile]** · [View settings](build/108apps-geo-prod.conf)
 
 
 [profile]: https://raw.githubusercontent.com/108apps/shadowrocket-ultra/refs/heads/main/build/108apps-geo-prod.conf
 
 ### Experimental
 
-Экспериментальные конфигурации, могут работать нестабильно:<br>
+These experimental configurations may be unstable.<br>
 — 108apps-geo-develop.conf (develop-next);<br>
 — 108apps-geo-blocked.conf (unstable).
 
