@@ -145,7 +145,7 @@ flowchart TD
 | Country | `https://github.com/P3TERX/GeoLite.mmdb/raw/download/GeoLite2-Country.mmdb` | Для правил по стране, например `GEOIP,RU,DIRECT` |
 | ASN     | `https://github.com/P3TERX/GeoLite.mmdb/raw/download/GeoLite2-ASN.mmdb`     | Только для правил по номеру автономной системы   |
 
-**Почему P3TERX для `GEOIP,RU,DIRECT`.**
+**Почему P3TERX для `GEOIP,RU,DIRECT`?**
 
 [P3TERX] публикует исходную базу MaxMind без изменений.<br>
 В `Country-without-asn.mmdb` от [Loyalsoldier] есть дополнительные данные по сетям Китая.<br>

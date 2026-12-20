@@ -7,15 +7,15 @@
 
 # 20261213 always-ip-address = true
 # ✅ Через AmneziaWG стабильная работа подтверждена. Сервис ControlD Redirect стоит $60/year. Список доменов внутри ControlD Redirect.
-# ⚠️ Через VLESS не работает из-за включенного Sniffing на стороне VLESS узла.
+# ⚠️ Через VLESS не работает из-за включённого Sniffing на стороне VLESS-узла.
 
 [General]
-# Отправляем DNS-запросы через удаленный узел (#proxy),
+# Отправляем DNS-запросы через удалённый узел (#proxy),
 # чтобы при Redirect ControlD видел один и тот же IP для DNS-запроса и подключения.
 dns-server = https://dns.controld.com/{{{ResolverID}}}#proxy
 fallback-dns-server = https://76.76.2.22/{{{ResolverID}}}#proxy,https://76.76.10.22/{{{ResolverID}}}#proxy
 
 # При true Shadowrocket сам запрашивает IP-адрес у ControlD и передаёт его прокси.
-# Пример: Если для Google AI в ControlD настроен Redirect через США,
-# Google AI видит американский IP, даже если удаленный узел находится в Нидерландах.
+# Пример: если для Google AI в ControlD настроен Redirect через США,
+# Google AI видит американский IP, даже если удалённый узел находится в Нидерландах.
 always-ip-address = {{{AlwaysIPAddress}}}

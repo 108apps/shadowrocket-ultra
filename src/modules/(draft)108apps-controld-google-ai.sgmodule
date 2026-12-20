@@ -1,17 +1,17 @@
 #!name=@108apps / ControlD (Google AI, experimental)
-#!desc=Gemini и Antigravity через DIRECT. Перед включением задайте ResolverID и настройте Redirect в Control D.
+#!desc=Gemini и Antigravity через DIRECT. Перед включением задайте ResolverID и настройте Redirect в ControlD.
 #!arguments=ResolverID:RESOLVER_ID
 #!arguments-desc=ResolverID:Личный идентификатор после https://dns.controld.com/ без адреса сервера и слеша.
 
 # Экспериментальный модуль Shadowrocket ⚠️ стабильность работы не подтверждена.
 
-# В Control D выберите одну страну для Redirect доменов Google из [Rule], включая поддомены для DOMAIN-SUFFIX.
+# В ControlD выберите одну страну для Redirect доменов Google из [Rule], включая поддомены для DOMAIN-SUFFIX.
 # В Shadowrocket задайте ResolverID в параметрах модуля и используйте режим Config.
 # Если приложение не подставляет параметр в [Host], сделайте локальную копию модуля.
 # Удалите строки #!arguments и #!arguments-desc. В каждом URL замените параметр вместе со скобками на ID.
 # Не публикуйте копию с личным ID.
 #
-# Проверьте Redirect в журнале Control D и IP назначения в Shadowrocket.
+# Проверьте Redirect в журнале ControlD и IP назначения в Shadowrocket.
 # Если DNS вернёт обычный IP Google, DIRECT откроет сайт с вашего внешнего IP.
 
 [Rule]
@@ -23,15 +23,15 @@ DOMAIN,cloudcode-pa.googleapis.com,DIRECT
 DOMAIN,daily-cloudcode-pa.googleapis.com,DIRECT
 DOMAIN,generativelanguage.googleapis.com,DIRECT
 
-# Диагностика Control D. Раскомментируйте правила и записи BrowserLeaks в [Host] только на время теста.
-# Тест IP. В Control D задайте для browserleaks.com Redirect в ту же страну и откройте https://browserleaks.com/ip.
+# Диагностика ControlD. Раскомментируйте правила и записи BrowserLeaks в [Host] только на время теста.
+# Тест IP. В ControlD задайте для browserleaks.com Redirect в ту же страну и откройте https://browserleaks.com/ip.
 # Сравните с https://ifconfig.me (прямое подключение в основном профиле).
 # DOMAIN-SUFFIX,browserleaks.com,DIRECT
 # DOMAIN-SUFFIX,browserleaks.net,DIRECT
 # DOMAIN-SUFFIX,browserleaks.org,DIRECT
 
 [Host]
-# DoH без #proxy, чтобы Control D видел один внешний IP для DNS и подключения к шлюзу.
+# DoH без #proxy, чтобы ControlD видел один внешний IP для DNS и подключения к шлюзу.
 gemini.google.com = server:https://dns.controld.com/{{{ResolverID}}}
 gemini.google = server:https://dns.controld.com/{{{ResolverID}}}
 *.gemini.google = server:https://dns.controld.com/{{{ResolverID}}}
@@ -43,7 +43,7 @@ cloudcode-pa.googleapis.com = server:https://dns.controld.com/{{{ResolverID}}}
 daily-cloudcode-pa.googleapis.com = server:https://dns.controld.com/{{{ResolverID}}}
 generativelanguage.googleapis.com = server:https://dns.controld.com/{{{ResolverID}}}
 
-# Тест DNS. В Control D выберите Bypass для всех трёх зон BrowserLeaks, включая browserleaks.com.
+# Тест DNS. В ControlD выберите Bypass для всех трёх зон BrowserLeaks, включая browserleaks.com.
 # После переподключения откройте https://browserleaks.com/dns. Результат относится только к тестовым доменам.
 # browserleaks.com = server:https://dns.controld.com/{{{ResolverID}}}
 # *.browserleaks.com = server:https://dns.controld.com/{{{ResolverID}}}

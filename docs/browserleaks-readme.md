@@ -31,8 +31,8 @@
 ## Provider Tools
 
 - [Amnezia — CheckUp](https://amnezia.org/ru/checkup)
-- [Control D — Profiles](https://controld.com/dashboard/profiles)
-- [Control D — Connection Status](https://controld.com/status)
+- [ControlD — Profiles](https://controld.com/dashboard/profiles)
+- [ControlD — Connection Status](https://controld.com/status)
 
 ---
 
