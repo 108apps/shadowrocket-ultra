@@ -1,0 +1,53 @@
+#!name=🅳🅴🆅🆃🅾🅾🅻
+#!desc=Configuration debugging tool. Edit the parameters to use it.
+#!arguments=TestRule:# Only single-line rules are supported, TestRewrite:# Only single-line rules are supported, TestHeader:# Only single-line rules are supported, TestBody:# Only single-line rules are supported, TestMapping:# Only single-line rules are supported, TestScript:# Only single-line rules are supported, HostsToDecrypt:*.google.cn, InsertionMethod:%APPEND%, GeneralParameters:[General], NetworkCompatibilityMode:# Follows system settings by default, ProxyHostnameResolution:system, UDPFallbackBehavior:REJECT, BlockQUIC:all-proxy, ForceHTTPEngineHosts:# Enter the hosts that must use the HTTP engine, STUNResponseIPv4:1.1.1.1, STUNResponseIPv6:::1, ICMPAutoReply:true, FallbackToProxyDNS:true, DisconnectIfProxyChainMissing:true, ApplyHostMappingsToProxy:false, ApplyRewritesGlobally:false, UseSystemDNSForDirectConnections:false, ForceLocalResolution:false, ForwardAllDNS:true, AllowSVCBForwarding:false, IPv6OnlyDNS:false, CertificateModule:false, h2Decryption:false, CertificateContents:Paste the certificate contents here, CertificatePassword:Shadowrocket
+#!arguments-desc=⚠️Use caution when setting hidden parameters. See the manual for details on what they do.⚠️\n\n- ICMPAutoReply: Enabled by default. icmp-auto-reply\n\n- FallbackToProxyDNS: Enabled by default. dns-direct-fallback-proxy\n\n- DisconnectIfProxyChainMissing: Enabled by default. close-if-proxy-chain-missing\n\n- ApplyHostMappingsToProxy: Disabled by default. use-local-host-item-for-proxy\n\n- ApplyRewritesGlobally: Disabled by default. always-reject-url-rewrite\n\n- UseSystemDNSForDirectConnections: Disabled by default. dns-direct-system\n\n- ForceLocalResolution: Disabled by default. always-ip-address\n\n- NetworkCompatibilityMode: Disabled by default. compatibility-mode\n\n- ProxyHostnameResolution: Defaults to system. proxy-dns-server\n\n- UDPFallbackBehavior: udp-policy-not-supported-behaviour\n\n- BlockQUIC: Defaults to all-proxy. Other options are all and always-allow.\n\n- ForceHTTPEngineHosts: force-http-engine-hosts\n\n- STUN Response IP: stun-response-ip/ipv6\n\n- ForwardAllDNS: Enabled by default. allow-dns-all\n\n- AllowSVCBForwarding: Disabled by default. allow-dns-svcb\n\n- IPv6OnlyDNS: Disabled by default. ipv6-only-if-no-ipv4-dns\n\n- h2Decryption: Off by default. This switch overrides the corresponding settings in the configuration file.
+# Compiled by: https://github.com/LOWERTOP
+# Repository URL: https://github.com/LOWERTOP/Shadowrocket-First
+
+{{{GeneralParameters}}}
+force-http-engine-hosts = %APPEND% {{{ForceHTTPEngineHosts}}}
+icmp-auto-reply = {{{ICMPAutoReply}}}
+dns-direct-fallback-proxy = {{{FallbackToProxyDNS}}}
+always-reject-url-rewrite = {{{ApplyRewritesGlobally}}}
+dns-direct-system = {{{UseSystemDNSForDirectConnections}}}
+always-ip-address = {{{ForceLocalResolution}}}
+compatibility-mode = {{{NetworkCompatibilityMode}}}
+proxy-dns-server = {{{ProxyHostnameResolution}}}
+udp-policy-not-supported-behaviour = {{{UDPFallbackBehavior}}}
+stun-response-ip = {{{STUNResponseIPv4}}}
+stun-response-ipv6 = {{{STUNResponseIPv6}}}
+close-if-proxy-chain-missing = {{{DisconnectIfProxyChainMissing}}}
+ipv6-only-if-no-ipv4-dns = {{{IPv6OnlyDNS}}}
+block-quic = {{{BlockQUIC}}}
+use-local-host-item-for-proxy = {{{ApplyHostMappingsToProxy}}}
+allow-dns-all = {{{ForwardAllDNS}}}
+allow-dns-svcb = {{{AllowSVCBForwarding}}}
+
+[Rule]
+{{{TestRule}}}
+
+[URL Rewrite]
+{{{TestRewrite}}}
+
+[Header Rewrite]
+{{{TestHeader}}}
+
+[Body Rewrite]
+{{{TestBody}}}
+
+[Map Local]
+{{{TestMapping}}}
+
+[Script]
+{{{TestScript}}}
+
+[MITM]
+# Hostnames to decrypt
+hostname = {{{InsertionMethod}}} {{{HostsToDecrypt}}}
+
+# Certificate module
+enable = {{{CertificateModule}}}
+h2 = {{{h2Decryption}}}
+ca-passphrase = {{{CertificatePassword}}}
+ca-p12 = {{{CertificateContents}}}

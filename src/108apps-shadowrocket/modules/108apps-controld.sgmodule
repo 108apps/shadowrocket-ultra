@@ -1,0 +1,21 @@
+#!name=@108apps / ControlD DoH Redirect
+#!desc=Модуль для обхода региональных ограничений. Перед включением задайте ResolverID.
+#!arguments=ResolverID:RESOLVER_ID,AlwaysIPAddress:false
+#!arguments-desc=ResolverID:Введите идентификатор https://dns.controld.com/XXXYYY\n\nAlwaysIPAddress:При true Shadowrocket сам определяет IP-адреса доменов с учётом настроек DNS профиля и модуля. При false принудительное разрешение отключено.
+
+# Экспериментальный модуль Shadowrocket
+
+# 20261213 always-ip-address = true
+# ✅ Через AmneziaWG стабильная работа подтверждена. Сервис ControlD Redirect стоит $60/year. Список доменов внутри ControlD Redirect.
+# ⚠️ Через VLESS не работает из-за включенного Sniffing на стороне VLESS узла.
+
+[General]
+# Отправляем DNS-запросы через удаленный узел (#proxy),
+# чтобы при Redirect ControlD видел один и тот же IP для DNS-запроса и подключения.
+dns-server = https://dns.controld.com/{{{ResolverID}}}#proxy
+fallback-dns-server = https://76.76.2.22/{{{ResolverID}}}#proxy,https://76.76.10.22/{{{ResolverID}}}#proxy
+
+# При true Shadowrocket сам запрашивает IP-адрес у ControlD и передаёт его прокси.
+# Пример: Если для Google AI в ControlD настроен Redirect через США,
+# Google AI видит американский IP, даже если удаленный узел находится в Нидерландах.
+always-ip-address = {{{AlwaysIPAddress}}}
