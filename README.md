@@ -17,9 +17,10 @@ Unmatched connections use the proxy (`FINAL,PROXY`).
 ### Experimental
 
 These experimental configurations may be unstable.<br>
-— 108apps-geo-develop.conf (develop-next) uses [Master-Yoba category-ru](https://raw.githubusercontent.com/Master-Yoba/shadowrocket-rules/release/rules-geosite/geosite-category-ru.list) and [domains-ru-extra.list](build/rules/domains-ru-extra.list) for direct routing, with a proxy override for `habr.com`.
-It uses [domains-ipchecker-ru.list](build/rules/domains-ipchecker-ru.list) for selected Russian app endpoints and blocks ads and trackers using [domains-trackers.list](build/rules/domains-trackers.list);<br>
-— (draft)108apps-geo-blocked.conf (unstable).
+— 108apps-geo-develop.conf uses [Master-Yoba category-ru](https://raw.githubusercontent.com/Master-Yoba/shadowrocket-rules/release/rules-geosite/geosite-category-ru.list) and [domains-ru-extra.list](build/rules/domains-ru-extra.list) for direct routing, with a proxy override for `habr.com`.
+It uses [domains-ipchecker-ru.list](build/rules/domains-ipchecker-ru.list) for selected Russian app endpoints and blocks ads and trackers using [domains-trackers.list](build/rules/domains-trackers.list).<br>
+— 108apps-geo-nogoogle.conf uses the production routing rules with DNS settings that omit Google resolvers.<br>
+— (draft)108apps-geo-blocked.conf (unstable) rejects Russian domain zones, Russian domain lists and `GEOIP,RU` instead of routing them directly.
 
 ### Sources
 
