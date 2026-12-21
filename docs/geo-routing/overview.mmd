@@ -1,28 +1,28 @@
 flowchart TD
     subgraph FOREIGN["Иностранные источники"]
-        V["★ V2Fly DLC<br/>домены сервисов и зоны РФ"]
-        MM["★ MaxMind GeoLite2<br/>страны и ASN IP"]
-        IPI["★ IPinfo Lite<br/>география IP"]
+        V["V2Fly DLC<br/>домены сервисов и зоны РФ"]
+        MM["MaxMind GeoLite2<br/>страны и ASN IP"]
+        IPI["IPinfo Lite<br/>география IP"]
     end
 
-    subgraph RUMAIN["Российские источники — основные"]
-        RDL["★ russia-domains-list<br/>домены только из РФ"]
-        AF["★ AntiFilter / Re:filter<br/>блокировки и IP-сети РФ"]
+    subgraph RUMAIN["Основные российские источники"]
+        RDL["russia-domains-list<br/>домены только из РФ"]
+        AF["AntiFilter и Re:filter<br/>блокировки и IP-сети РФ"]
     end
 
-    subgraph RUADD["Российские источники — дополнительные"]
-        HX["★ hxehex<br/>мобильные сети РФ"]
-        AFC["★ AntiFilter Community<br/>списки сообщества"]
+    subgraph RUADD["Дополнительные российские источники"]
+        HX["hxehex<br/>мобильные сети РФ"]
+        AFC["AntiFilter Community<br/>списки сообщества"]
     end
 
-    subgraph BUILDS["Производные сборки и зеркала"]
-        XT["↻ XTLS<br/>geosite и geoip.dat"]
-        RF["↻ RunetFreedom<br/>DAT и SRS"]
-        LS["↻ Loyalsoldier<br/>geoip и DAT"]
-        MY["↻ Master-Yoba<br/>RULE-SET"]
-        SG["↻ Surge Geosite<br/>RULE-SET"]
-        P3["↻ P3TERX<br/>зеркало GeoLite2"]
-        ZR["↻ zerikc/router<br/>готовые TXT и BAT"]
+    subgraph BUILDS["Сборки и зеркала"]
+        XT["XTLS<br/>geosite и geoip.dat"]
+        RF["RunetFreedom<br/>DAT и SRS"]
+        LS["Loyalsoldier<br/>geoip и DAT"]
+        MY["Master-Yoba<br/>RULE-SET"]
+        SG["Surge Geosite<br/>RULE-SET"]
+        P3["P3TERX<br/>зеркало GeoLite2"]
+        ZR["zerikc/router<br/>готовые TXT и BAT"]
     end
 
     subgraph CLIENTS["Клиенты"]
