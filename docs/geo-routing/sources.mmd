@@ -3,14 +3,17 @@ flowchart TD
         V["V2Fly DLC<br/>Домены сервисов"]
         I["IPinfo Lite<br/>Геолокация IP"]
         M["MaxMind GeoLite2"]
-        R["RunetFreedom<br/>Специфика РФ"]
-        A["AntiFilter / Re:filter<br/>Блокировки РФ"]
+        D["RunetFreedom<br/>russia-domains-list"]
+        A["AntiFilter"]
+        C["AntiFilter Community"]
+        F["Re:filter"]
         Z["zerikc/router"]
     end
 
     subgraph BUILD["② Подготовка правил"]
         X["XTLS / Xray-rules-dat"]
         S["Surge Geosite"]
+        R["RunetFreedom<br/>russia-v2ray-rules-dat"]
         MY["Master-Yoba<br/>shadowrocket-rules"]
         P["Зеркало P3TERX/GeoLite.mmdb"]
     end
@@ -23,14 +26,22 @@ flowchart TD
 
     V --> X
     I --> X
-    R --> X
+    D --> X
     A --> X
+    C --> X
+    F --> X
+
+    V --> R
+    D --> R
+    A --> R
+    C --> R
+    F --> R
 
     V --> S
     M --> P
 
     S -->|"RULE-SET"| SR
-    R -.-> MY
+    R --> MY
     MY -.->|"RULE-SET, опционально"| SR
     P -->|"Country и ASN (MMDB)"| SR
     Z -->|"Готовые TXT и BAT"| KE
@@ -39,10 +50,13 @@ flowchart TD
     style V fill:#dbeafe,stroke:#2563eb,color:#172554
     style M fill:#dbeafe,stroke:#2563eb,color:#172554
     style I fill:#dbeafe,stroke:#2563eb,color:#172554
-    style R fill:#dbeafe,stroke:#2563eb,color:#172554
+    style D fill:#dbeafe,stroke:#2563eb,color:#172554
     style A fill:#dbeafe,stroke:#2563eb,color:#172554
+    style C fill:#dbeafe,stroke:#2563eb,color:#172554
+    style F fill:#dbeafe,stroke:#2563eb,color:#172554
     style Z fill:#dbeafe,stroke:#2563eb,color:#172554
     style X fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style R fill:#dcfce7,stroke:#16a34a,color:#14532d
     style MY fill:#dcfce7,stroke:#16a34a,color:#14532d
     style SR fill:#fef3c7,stroke:#d97706,color:#78350f
     style KE fill:#fef3c7,stroke:#d97706,color:#78350f

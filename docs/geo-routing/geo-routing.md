@@ -12,14 +12,17 @@ flowchart TD
         V["V2Fly DLC<br/>Домены сервисов"]
         I["IPinfo Lite<br/>Геолокация IP"]
         M["MaxMind GeoLite2"]
-        R["RunetFreedom<br/>Специфика РФ"]
-        A["AntiFilter / Re:filter<br/>Блокировки РФ"]
+        D["RunetFreedom<br/>russia-domains-list"]
+        A["AntiFilter"]
+        C["AntiFilter Community"]
+        F["Re:filter"]
         Z["zerikc/router"]
     end
 
     subgraph BUILD["② Подготовка правил"]
         X["XTLS / Xray-rules-dat"]
         S["Surge Geosite"]
+        R["RunetFreedom<br/>russia-v2ray-rules-dat"]
         MY["Master-Yoba<br/>shadowrocket-rules"]
         P["Зеркало P3TERX/GeoLite.mmdb"]
     end
@@ -32,14 +35,22 @@ flowchart TD
 
     V --> X
     I --> X
-    R --> X
+    D --> X
     A --> X
+    C --> X
+    F --> X
+
+    V --> R
+    D --> R
+    A --> R
+    C --> R
+    F --> R
 
     V --> S
     M --> P
 
     S -->|"RULE-SET"| SR
-    R -.-> MY
+    R --> MY
     MY -.->|"RULE-SET, опционально"| SR
     P -->|"Country и ASN (MMDB)"| SR
     Z -->|"Готовые TXT и BAT"| KE
@@ -48,10 +59,13 @@ flowchart TD
     style V fill:#dbeafe,stroke:#2563eb,color:#172554
     style M fill:#dbeafe,stroke:#2563eb,color:#172554
     style I fill:#dbeafe,stroke:#2563eb,color:#172554
-    style R fill:#dbeafe,stroke:#2563eb,color:#172554
+    style D fill:#dbeafe,stroke:#2563eb,color:#172554
     style A fill:#dbeafe,stroke:#2563eb,color:#172554
+    style C fill:#dbeafe,stroke:#2563eb,color:#172554
+    style F fill:#dbeafe,stroke:#2563eb,color:#172554
     style Z fill:#dbeafe,stroke:#2563eb,color:#172554
     style X fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style R fill:#dcfce7,stroke:#16a34a,color:#14532d
     style MY fill:#dcfce7,stroke:#16a34a,color:#14532d
     style SR fill:#fef3c7,stroke:#d97706,color:#78350f
     style KE fill:#fef3c7,stroke:#d97706,color:#78350f
@@ -60,23 +74,30 @@ flowchart TD
 
 ## 2. Источники данных
 
-| Источник       | За что отвечает                             | Статус         |
-| -------------- | ------------------------------------------- | -------------- |
-| [V2Fly DLC]    | Домены сервисов                             | 🟢 Основной    |
-| [IPinfo Lite]  | География IP-адресов для Xray               | 🟢 Основной    |
-| [RunetFreedom] | Российская специфика                        | 🟢 Основной    |
-| [AntiFilter]   | Блокировки РФ                               | 🟢 Через XTLS  |
-| [Re:filter]    | Блокировки РФ                               | 🟢 Через XTLS  |
-| [Netify]       | Проверка покрытия доменов                   | 🔵 Контрольный |
-| [MaxMind]      | География IP-адресов и ASN для Shadowrocket | 🟢 Основной    |
+| Источник               | За что отвечает                             | Статус         |
+| ---------------------- | ------------------------------------------- | -------------- |
+| [V2Fly DLC]            | Домены сервисов                             | 🟢 Основной    |
+| [IPinfo Lite]          | География IP-адресов для Xray               | 🟢 Основной    |
+| [russia-domains-list]  | Домены для доступа из РФ                    | 🟢 Через XTLS  |
+| [AntiFilter]           | Блокировки РФ                               | 🟢 Через XTLS  |
+| [AntiFilter Community] | Блокировки РФ по данным сообщества          | 🟢 Через XTLS  |
+| [Re:filter]            | Блокировки РФ                               | 🟢 Через XTLS  |
+| [Netify]               | Проверка покрытия доменов                   | 🔵 Контрольный |
+| [MaxMind]              | География IP-адресов и ASN для Shadowrocket | 🟢 Основной    |
 
-[V2Fly DLC]:    https://github.com/v2fly/domain-list-community
-[IPinfo Lite]:  https://ipinfo.io/
-[RunetFreedom]: https://github.com/runetfreedom
-[AntiFilter]:   https://antifilter.download/
-[Re:filter]:    https://github.com/1andrevich/Re-filter-lists
-[Netify]:       https://www.netify.ai/
-[MaxMind]:      https://www.maxmind.com/
+[V2Fly DLC]:            https://github.com/v2fly/domain-list-community
+[IPinfo Lite]:          https://ipinfo.io/
+[russia-domains-list]:  https://github.com/runetfreedom/russia-domains-list
+[AntiFilter]:           https://antifilter.download/
+[AntiFilter Community]: https://community.antifilter.download/
+[Re:filter]:            https://github.com/1andrevich/Re-filter-lists
+[Netify]:               https://www.netify.ai/
+[MaxMind]:              https://www.maxmind.com/
+
+XTLS использует список `ru-available-only-inside` из [russia-domains-list]
+для категории `geosite:available-only-in-ru`.
+XTLS и [RunetFreedom] получают списки блокировок напрямую
+из AntiFilter, AntiFilter Community и Re:filter.
 
 ## 3. Готовые решения
 
@@ -133,10 +154,12 @@ flowchart TD
 | --------------------- | --------------------------------------------------------- |
 | [Surge Geosite]       | Доменные RULE-SET для Shadowrocket                        |
 | [XTLS/Xray-rules-dat] | Готовые базы `geoip.dat` и `geosite.dat` для 3x-ui / Xray |
+| [RunetFreedom]        | Сборка GeoSite и GeoIP для [Master-Yoba]                  |
 | [P3TERX/GeoLite.mmdb] | Зеркало баз MaxMind GeoLite2 для Shadowrocket             |
 
 [Surge Geosite]:       https://github.com/xxxbrian/Surge-Geosite
 [XTLS/Xray-rules-dat]: https://github.com/XTLS/Xray-rules-dat
+[RunetFreedom]:        https://github.com/runetfreedom/russia-v2ray-rules-dat
 [P3TERX/GeoLite.mmdb]: https://github.com/P3TERX/GeoLite.mmdb
 
 **Настройка GeoLite2 в Shadowrocket**
@@ -241,7 +264,7 @@ flowchart TD
 | Задача                                    | Выбор                                     |
 | ----------------------------------------- | ----------------------------------------- |
 | Источник GeoSite для Xray и Surge Geosite | **V2Fly**                                 |
-| Региональные данные РФ                    | **XTLS + RunetFreedom**                   |
+| Региональные данные РФ                    | **XTLS** с `russia-domains-list`          |
 | Shadowrocket GeoSite                      | **Surge Geosite**                         |
 | Shadowrocket GeoIP                        | **MaxMind GeoLite2 Country через P3TERX** |
 | Shadowrocket ASN (при необходимости)      | **MaxMind GeoLite2 ASN через P3TERX**     |
