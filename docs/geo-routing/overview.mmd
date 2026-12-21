@@ -1,86 +1,44 @@
 ---
 config:
   flowchart:
-    nodeSpacing: 10
-    rankSpacing: 32
-    padding: 5
+    nodeSpacing: 20
+    rankSpacing: 54
+    padding: 8
 ---
 flowchart TD
-    subgraph INPUT[" "]
-        Z["Архив zerikc<br/>и google_ai.lst<br/>от itdoginfo"]
-        M["MaxMind<br/>GeoLite2<br/>MMDB"]
-        H["hxehex<br/>whitelist.txt"]
-        V["V2Fly DLC<br/>category-ru<br/>и сервисы"]
-        R["RunetFreedom<br/>russia-<br/>domains-list"]
-        A["AntiFilter<br/>Реестр РКН"]
-        C["AntiFilter<br/>Community"]
-        HC["hxehex<br/>cidrwhitelist.txt"]
-        IP["IPinfo Lite"]
-        MM["MaxMind<br/>GeoLite2<br/>CSV"]
-    end
+    V["V2Fly<br/>Домены"]
+    M["MaxMind<br/>GeoLite2"]
+    B["AntiFilter и Re:filter<br/>Блокировки в РФ"]
+    I["itdoginfo<br/>Домены Google"]
 
-    A --> F["Re:filter<br/>+ OONI и сообщество<br/>domains_all.lst · ipsum.lst"]
-    A & F & C --> B["Блокировки РФ<br/>домены и сети"]
-    V ---> S["Surge Geosite<br/>RULE-SET"]
-    V & R & B --> D["Домены РФ<br/>и блокировки"]
-    MM --> LI["Loyalsoldier/geoip<br/>CSV → geoip.dat"]
-    B & HC & LI --> RI["RunetFreedom<br/>russia-blocked-geoip<br/>geoip.dat"]
-    D --> RS["RunetFreedom<br/>russia-blocked-geosite<br/>geosite.dat"]
-    D --> XT["XTLS · GeoSite<br/>geosite.dat → Xray-core<br/>geosite-expand.dat"]
-    B & IP ----> XI["XTLS · GeoIP<br/>geoip-lite.dat<br/>→ Xray-core"]
-    V ----> LS["Loyalsoldier<br/>v2ray-rules-dat<br/>релиз 3x-ui"]
-    LI ---> LG["Loyalsoldier<br/>v2ray-rules-dat<br/>релиз 3x-ui"]
-    RS --> RF["RunetFreedom<br/>russia-v2ray-rules-dat<br/>GeoSite · DAT → SRS"]
-    RI --> RIP["RunetFreedom<br/>russia-v2ray-rules-dat<br/>GeoIP · DAT → SRS"]
-    RIP -->|ru-whitelist| MI["Master-Yoba<br/>SRS → IP-CIDR"]
-    RF -->|category-ru| MY["Master-Yoba<br/>SRS → RULE-SET"]
-    H ----> MH["Master-Yoba<br/>DOMAIN-SUFFIX"]
-    M ----> P["P3TERX<br/>зеркало MMDB"]
-    Z ----> ZR["zerikc/router<br/>отбор доменов"]
+    M --> L["Loyalsoldier"]
+    V --> L
+    V --->|GeoSite| R["RunetFreedom"]
+    B ---> R
+    L ---->|Релиз панели| UI
+    L -->|GeoIP| R
+    I ---> Z["zerikc/router<br/>Домены и сети"]
 
-    subgraph OUT[" "]
-        T["google.txt<br/>claude.txt"]
-        BAT["zerikc/router<br/>telegram-ip.bat<br/>meta-ip.bat"]
-        MOB["geosite-ru-<br/>mobile-<br/>whitelist.list"]
-        CAT["geosite-<br/>category-ru.list"]
-        CID["geoip-ru-<br/>whitelist.list"]
-        SG["/geosite/<br/>category-ru"]
-        G["GeoLite2-<br/>Country.mmdb"]
-        RU["x-ui.sh<br/>geosite_RU.dat"]
-        RUIP["x-ui.sh<br/>geoip_RU.dat"]
-        L["geosite.dat"]
-        GI["geoip.dat"]
-    end
-    ZR ----> T
-    MH ----> MOB
-    MY --> CAT
-    MI --> CID
-    S -----> SG
-    P ----> G
-    RF -.-> RU
-    RIP -.-> RUIP
-    XT -.-> L
-    XI -.-> GI
-    LS ----> L
-    LG ---> GI
+    R -.->|Базы для РФ| UI
+    R -->|category-ru| MY["Master-Yoba"]
+    MY -->|Домены РФ| SR
+    M ----> P["P3TERX<br/>Зеркало"]
+    P -->|Страна по IP| SR
+    Z --->|Ручной импорт| K
 
-    BAT & T --> K["KeeneticOS"]
-    MOB -.-> SR["Shadowrocket"]
-    CAT --> SR
-    SG -.-> SR
-    G --> SR
-    RU -.-> UI["Xray в 3x-ui"]
-    RUIP -.-> UI
-    L & GI --> UI
-    CID -.-> SR
+    UI(["Xray в 3x-ui"])
+    SR(["Shadowrocket"])
+    K(["KeeneticOS"])
 
-    classDef source fill:#dbeafe,stroke:#2563eb,color:#172554
-    classDef build fill:#dcfce7,stroke:#16a34a,color:#14532d
-    classDef file fill:#f3e8ff,stroke:#9333ea,color:#581c87
-    classDef client fill:#fef3c7,stroke:#d97706,color:#78350f
-    class Z,M,H,V,R,A,C,HC,IP,MM source
-    class F,B,D,LI,RI,RS,XT,XI,LS,LG,RF,RIP,MI,MY,MH,S,P,ZR build
-    class T,BAT,MOB,CAT,CID,SG,G,RU,RUIP,L,GI file
-    class UI,SR,K client
-    style INPUT fill:none,stroke:none
-    style OUT fill:none,stroke:none
+    classDef site fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef ip fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+    classDef both fill:#ede9fe,stroke:#8b5cf6,color:#3b0764
+    classDef client fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px
+    class V,MY,I site
+    class M,P ip
+    class L,R,Z,B both
+    class SR,UI,K client
+
+    linkStyle 0,5,10,11 stroke:#0d9488,stroke-width:2px
+    linkStyle 1,2,6,8,9 stroke:#3b82f6,stroke-width:2px
+    linkStyle 3,4,7,12 stroke:#9463e8,stroke-width:2px

@@ -1,33 +1,29 @@
 ---
 config:
   flowchart:
-    nodeSpacing: 12
-    rankSpacing: 32
-    padding: 6
+    nodeSpacing: 20
+    rankSpacing: 40
+    padding: 8
 ---
 flowchart TD
-    subgraph DLC["Категории сервисов"]
-        direction TB
-        V["V2Fly DLC<br/>google-deepmind<br/>anthropic"]
-        V --> R["RunetFreedom<br/>DAT и SRS"] --> M["Master-Yoba<br/>RULE-SET"] --> SR["Shadowrocket"]
-        V --> S["Surge Geosite<br/>RULE-SET"] -.-> SR
-        V --> L["Loyalsoldier<br/>релиз 3x-ui"] --> D["geosite.dat"] --> UI["Xray в 3x-ui"]
-        V --> X["XTLS<br/>замена"] -.-> D
-        R -.-> RU["geosite_RU.dat"] -.-> UI
-    end
+    V["V2Fly<br/>google-deepmind<br/>anthropic"]
+    A["Архив zerikc<br/>Оба сервиса"]
+    I["itdoginfo<br/>Только Google"]
 
-    subgraph TXT["zerikc/router"]
-        direction TB
-        A["Архив 01-ai.txt"] --> C["claude.txt"]
-        A --> G["google.txt"]
-        I["itdoginfo<br/>google_ai.lst"] --> G
-        C & G --> KE["KeeneticOS<br/>Маршруты DNS"]
-    end
-    DLC ~~~ TXT
+    V --> R["RunetFreedom"]
+    V --> L["Loyalsoldier"]
+    R --> M["Master-Yoba"]
+    A --> Z["zerikc/router"]
+    I --> Z
 
-    classDef provider fill:#dbeafe,stroke:#2563eb,color:#172554
-    classDef data fill:#dcfce7,stroke:#16a34a,color:#14532d
-    classDef client fill:#fef3c7,stroke:#d97706,color:#78350f
-    class V,A,I provider
-    class R,M,S,L,D,X,RU,C,G data
-    class SR,UI,KE client
+    M -->|RULE-SET| SR(["Shadowrocket"])
+    L --->|GeoSite| UI(["Xray в 3x-ui"])
+    R -.->|База для РФ| UI
+    Z --->|TXT| K(["KeeneticOS"])
+
+    classDef site fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef client fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px
+    class V,A,I,R,L,M,Z site
+    class SR,UI,K client
+
+    linkStyle default stroke:#3b82f6,stroke-width:2px

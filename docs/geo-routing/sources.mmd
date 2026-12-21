@@ -1,35 +1,21 @@
 ---
 config:
   flowchart:
-    nodeSpacing: 12
-    rankSpacing: 32
-    padding: 6
+    nodeSpacing: 20
+    rankSpacing: 40
+    padding: 8
 ---
 flowchart TD
-    subgraph SRG["Shadowrocket"]
-        direction TB
-        MY["Master-Yoba"] --> CAT["category-ru<br/>RULE-SET"] --> SR["Shadowrocket"]
-        P["P3TERX"] --> MM["MaxMind<br/>GeoLite2 Country<br/>MMDB"] --> SR
-    end
+    L["Loyalsoldier<br/>Релиз 3x-ui"] --> D["Основные базы<br/>geosite.dat<br/>geoip.dat"]
+    X["XTLS<br/>Замена баз"] -.-> D
+    R["RunetFreedom<br/>Обновление RU"] -.-> A["Отдельные базы<br/>geosite_RU.dat<br/>geoip_RU.dat"]
 
-    subgraph KG["KeeneticOS"]
-        direction TB
-        Z["zerikc/router"] --> TXT["TXT<br/>Домены"] --> K["KeeneticOS"]
-        Z --> BAT["BAT<br/>Подсети IPv4"] --> K
-    end
+    D -->|geosite: и geoip:| UI(["Xray в 3x-ui"])
+    A -.->|ext:| UI
 
-    subgraph XG["Xray в 3x-ui"]
-        direction TB
-        L["Loyalsoldier<br/>релиз 3x-ui"] --> DAT["geoip.dat<br/>geosite.dat"] --> X["Xray в 3x-ui"]
-        T["XTLS<br/>замена"] -.-> DAT
-        R["RunetFreedom<br/>RU"] -.-> RU["geoip_RU.dat<br/>geosite_RU.dat"] -.-> X
-    end
+    classDef both fill:#ede9fe,stroke:#8b5cf6,color:#3b0764
+    classDef client fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px
+    class L,X,R,D,A both
+    class UI client
 
-    SRG ~~~ KG ~~~ XG
-
-    classDef provider fill:#dbeafe,stroke:#2563eb,color:#172554
-    classDef data fill:#dcfce7,stroke:#16a34a,color:#14532d
-    classDef client fill:#fef3c7,stroke:#d97706,color:#78350f
-    class MY,P,Z,L,T,R provider
-    class CAT,MM,TXT,BAT,DAT,RU data
-    class SR,K,X client
+    linkStyle default stroke:#9463e8,stroke-width:2px

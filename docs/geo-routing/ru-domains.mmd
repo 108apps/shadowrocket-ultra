@@ -1,24 +1,22 @@
 ---
 config:
   flowchart:
-    nodeSpacing: 12
-    rankSpacing: 32
-    padding: 6
+    nodeSpacing: 36
+    rankSpacing: 60
+    padding: 8
 ---
 flowchart TD
-    R["Реестр РКН"] --> A["AntiFilter<br/>domains.lst"]
-    A --> F["Re:filter<br/>Фильтрация<br/>и проверки"]
-    F --> B["domains.lst"]
-    O["OONI<br/>из РФ"] --> P["ooni_domains.lst"]
-    C["Сообщество<br/>Re:filter"] --> L["community.lst"]
-    B & P & L --> D["domain_sum.py<br/>Объединение<br/>и удаление дублей"]
-    D --> S["domains_all.lst"]
-    S --> X["XTLS<br/>blocked-in-ru"]
-    L --> X
-    S --> G["RunetFreedom<br/>ru-blocked"]
-    AC["AntiFilter<br/>Community<br/>domains.lst"] --> X & G
+    A["AntiFilter<br/>Реестр РКН"] -->|Фильтрация| F["Re:filter<br/>domains_all.lst"]
+    O["OONI<br/>Замеры из РФ"] --> F
+    C["Сообщество<br/>Re:filter"] --> F
 
-    classDef source fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#172554
-    classDef data fill:#dcfce7,stroke:#16a34a,color:#14532d
-    class R,O,C,AC source
-    class A,F,B,P,L,D,S,X,G data
+    F --> R["RunetFreedom<br/>ru-blocked"]
+    F --> X["XTLS<br/>blocked-in-ru"]
+    AC["AntiFilter<br/>Community"] --> R
+    AC --> X
+    C -->|community.lst| X
+
+    classDef site fill:#dbeafe,stroke:#2563eb,color:#172554
+    class A,F,O,C,AC,R,X site
+
+    linkStyle default stroke:#3b82f6,stroke-width:2px
