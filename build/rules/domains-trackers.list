@@ -1,0 +1,65 @@
+# Shadowrocket RULE-SET | REJECT | 2026-12-21
+# Exact hosts and domain suffixes
+
+# Yandex
+DOMAIN,analytics.mobile.yandex.net
+DOMAIN,report.appmetrica.yandex.net
+DOMAIN,mc.yandex.ru
+DOMAIN,mc.yandex.com
+
+# MyTracker, VK, Mail.ru
+DOMAIN,tracker-api.my.com
+DOMAIN,vk-analytics.ru
+DOMAIN,stats.vk-portal.net
+DOMAIN,top-fwz1.mail.ru
+DOMAIN,1l-hit.mail.ru
+DOMAIN,media-stat.mail.ru
+
+# MAX | RKS Global, p. 33
+DOMAIN,trace-flow.ru
+DOMAIN,apptracer.ru
+
+# Dzen, Rambler
+DOMAIN,telemetry.dzen.ru
+DOMAIN,log.dzen.ru
+DOMAIN,cnt.rambler.ru
+DOMAIN,counter.rambler.ru
+
+# Google Analytics
+DOMAIN,www.google-analytics.com
+DOMAIN,region1.google-analytics.com
+
+# Выборочные правила из REJECT.list (@zeklop) и geosite-category-ads (@Master-Yoba)
+
+# Adfox, AdRiver, Yandex
+DOMAIN-SUFFIX,adfox.ru
+DOMAIN-SUFFIX,adriver.ru
+DOMAIN-SUFFIX,an.yandex.ru
+DOMAIN-SUFFIX,yabs.yandex.ru
+DOMAIN,log.strm.yandex.ru
+DOMAIN,mc.webvisor.org
+
+# Mail.ru, Rambler, LiveInternet, TNS
+DOMAIN-SUFFIX,ad.mail.ru
+DOMAIN,xray.mail.ru
+DOMAIN,st.top100.ru
+DOMAIN,counter.yadro.ru
+DOMAIN-SUFFIX,tns-counter.ru
+
+# Google Ads, Firebase Analytics
+DOMAIN-SUFFIX,doubleclick.net
+DOMAIN-SUFFIX,2mdn.net
+DOMAIN-SUFFIX,app-measurement.com
+
+# AppsFlyer, AppNexus, Adobe, Criteo
+DOMAIN-SUFFIX,appsflyersdk.com
+DOMAIN-SUFFIX,adnxs.com
+DOMAIN-SUFFIX,demdex.net
+DOMAIN,static.criteo.net
+
+# Cloudflare Insights, Hotjar, Amplitude, Segment
+DOMAIN,static.cloudflareinsights.com
+DOMAIN,static.hotjar.com
+DOMAIN,api.amplitude.com
+DOMAIN,api2.amplitude.com
+DOMAIN,api.segment.io
