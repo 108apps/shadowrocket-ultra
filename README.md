@@ -8,6 +8,12 @@ The documentation in [`docs/`][docs] is the source of truth for this repository.
 Document changes there first, then update profiles, rule lists and other files to match.
 If they disagree, follow the documentation.
 
+— [geo-routing.md][geo-routing] domain and IP routing guide.<br>
+— [browserleaks-readme.md][browserleaks] IP address and routing checks for Shadowrocket.
+
+[geo-routing]:  docs/geo-routing/geo-routing.md
+[browserleaks]: docs/browserleaks-readme.md
+
 The production profile uses the first matching rule
 to route connections directly, forward them through a user-configured proxy, or reject them.<br>
 Unmatched connections use the proxy (`FINAL,PROXY`).
@@ -33,7 +39,7 @@ The production profile is based on work by
 
 <details>
 
-<summary>Правовая информация — RU</summary>
+<summary>Правовая информация</summary>
 
 #### Правовое уведомление
 
