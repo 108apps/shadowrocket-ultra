@@ -1,8 +1,15 @@
+---
+config:
+  flowchart:
+    nodeSpacing: 12
+    rankSpacing: 32
+    padding: 6
+---
 flowchart TD
     subgraph SRG["Shadowrocket"]
         direction TB
         MY["Master-Yoba"] --> CAT["category-ru<br/>RULE-SET"] --> SR["Shadowrocket"]
-        P["P3TERX"] -.-> MM["MaxMind GeoLite2<br/>Country · MMDB"] --> SR
+        P["P3TERX"] --> MM["MaxMind<br/>GeoLite2 Country<br/>MMDB"] --> SR
     end
 
     subgraph KG["KeeneticOS"]
@@ -13,10 +20,12 @@ flowchart TD
 
     subgraph XG["Xray в 3x-ui"]
         direction TB
-        L["Loyalsoldier"] --> DAT["geoip.dat<br/>geosite.dat"] --> X["Xray в 3x-ui"]
-        T["XTLS"] -.-> DAT
-        R["RunetFreedom"] -.-> RU["geoip_RU.dat<br/>geosite_RU.dat"] --> X
+        L["Loyalsoldier<br/>релиз 3x-ui"] --> DAT["geoip.dat<br/>geosite.dat"] --> X["Xray в 3x-ui"]
+        T["XTLS<br/>замена"] -.-> DAT
+        R["RunetFreedom<br/>RU"] -.-> RU["geoip_RU.dat<br/>geosite_RU.dat"] -.-> X
     end
+
+    SRG ~~~ KG ~~~ XG
 
     classDef provider fill:#dbeafe,stroke:#2563eb,color:#172554
     classDef data fill:#dcfce7,stroke:#16a34a,color:#14532d
