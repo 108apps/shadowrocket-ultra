@@ -1,5 +1,15 @@
 # Маршрутизация по доменам и IP-адресам
 
+> **TL;DR**
+>
+> **GeoSite** группирует домены, **GeoIP** — IP-сети. Маршрут задают правила клиента.
+>
+> - **[Shadowrocket](#shadowrocket)** — список Master-Yoba для доменов РФ и GeoLite2 Country
+>   с зеркала P3TERX для определения страны по IP.
+> - **[KeeneticOS](#keeneticos)** — ручной импорт из zerikc/router. TXT для доменов, BAT для сетей IPv4.
+> - **[Xray в 3x-ui](#xray-в-3x-ui)** — базы Loyalsoldier входят в релиз панели.
+>   Базы RunetFreedom для РФ можно подключить отдельно.
+
 ```mermaid
 ---
 config:
@@ -55,10 +65,6 @@ flowchart TD
 > 🟠 Конечные потребители.
 >
 > Сплошные стрелки показывают основные пути, пунктир — дополнительные варианты.
-
-- **[Shadowrocket](#shadowrocket)** — домены РФ от Master-Yoba и страна по IP из MaxMind GeoLite2.
-- **[KeeneticOS](#keeneticos)** — ручной импорт доменов и IP-сетей из zerikc/router.
-- **[Xray в 3x-ui](#xray-в-3x-ui)** — базы Loyalsoldier из релиза панели и дополнительные базы RunetFreedom.
 
 [Категории РФ](#категории-рф) · [Google DeepMind и Claude](#google-deepmind-и-claude) · [Источники данных](#источники-данных)
 
