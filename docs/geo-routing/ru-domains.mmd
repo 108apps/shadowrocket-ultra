@@ -1,0 +1,11 @@
+flowchart LR
+    R["Реестр РКН"] --> A["AntiFilter<br/>domains.lst"]
+    A --> F["Re:filter<br/>Фильтрация и проверки"]
+    F --> D["Re:filter<br/>domains_all.lst"]
+    O["Измерения OONI<br/>из РФ"] --> D
+    C["Сообщество Re:filter<br/>community.lst"] --> D
+
+    classDef source fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef data fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class R,O,C source
+    class A,F,D data

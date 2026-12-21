@@ -1,63 +1,17 @@
-flowchart TD
-    subgraph SOURCE["① Источники данных"]
-        V["V2Fly DLC<br/>Домены сервисов"]
-        I["IPinfo Lite<br/>Геолокация IP"]
-        M["MaxMind GeoLite2"]
-        D["RunetFreedom<br/>russia-domains-list"]
-        A["AntiFilter"]
-        C["AntiFilter Community"]
-        F["Re:filter"]
-        Z["zerikc/router"]
-    end
+flowchart LR
+    MY["Master-Yoba"] --> CAT["category-ru<br/>RULE-SET"] --> SR["Shadowrocket"]
+    P["P3TERX"] -.-> MM["MaxMind GeoLite2<br/>Country · MMDB"] --> SR
 
-    subgraph BUILD["② Подготовка правил"]
-        X["XTLS / Xray-rules-dat"]
-        S["Surge Geosite"]
-        R["RunetFreedom<br/>russia-v2ray-rules-dat"]
-        MY["Master-Yoba<br/>shadowrocket-rules"]
-        P["Зеркало P3TERX/GeoLite.mmdb"]
-    end
+    Z["zerikc/router"] --> TXT["TXT<br/>Домены"] --> K["KeeneticOS 5.2.2"]
+    Z --> BAT["BAT<br/>Подсети IPv4"] --> K
 
-    subgraph CLIENTS["③ Потребители"]
-        SR["Shadowrocket"]
-        KE["KeeneticOS 5.2.2"]
-        UI["3x-ui / Xray"]
-    end
+    L["Loyalsoldier"] --> DAT["geoip.dat<br/>geosite.dat"] --> X["Xray в 3x-ui"]
+    T["XTLS"] -.-> DAT
+    R["RunetFreedom"] -.-> RU["geoip_RU.dat<br/>geosite_RU.dat"] --> X
 
-    V --> X
-    I --> X
-    D --> X
-    A --> X
-    C --> X
-    F --> X
-
-    V --> R
-    D --> R
-    A --> R
-    C --> R
-    F --> R
-
-    V --> S
-    M --> P
-
-    S -->|"RULE-SET"| SR
-    R --> MY
-    MY -.->|"RULE-SET, опционально"| SR
-    P -->|"Country и ASN (MMDB)"| SR
-    Z -->|"Готовые TXT и BAT"| KE
-    X -->|"geoip.dat / geosite.dat"| UI
-
-    style V fill:#dbeafe,stroke:#2563eb,color:#172554
-    style M fill:#dbeafe,stroke:#2563eb,color:#172554
-    style I fill:#dbeafe,stroke:#2563eb,color:#172554
-    style D fill:#dbeafe,stroke:#2563eb,color:#172554
-    style A fill:#dbeafe,stroke:#2563eb,color:#172554
-    style C fill:#dbeafe,stroke:#2563eb,color:#172554
-    style F fill:#dbeafe,stroke:#2563eb,color:#172554
-    style Z fill:#dbeafe,stroke:#2563eb,color:#172554
-    style X fill:#dcfce7,stroke:#16a34a,color:#14532d
-    style R fill:#dcfce7,stroke:#16a34a,color:#14532d
-    style MY fill:#dcfce7,stroke:#16a34a,color:#14532d
-    style SR fill:#fef3c7,stroke:#d97706,color:#78350f
-    style KE fill:#fef3c7,stroke:#d97706,color:#78350f
-    style UI fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef provider fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef data fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef client fill:#fef3c7,stroke:#d97706,color:#78350f
+    class MY,P,Z,L,T,R provider
+    class CAT,MM,TXT,BAT,DAT,RU data
+    class SR,K,X client

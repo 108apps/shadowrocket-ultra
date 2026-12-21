@@ -1,26 +1,13 @@
-flowchart TD
-    V["V2Fly/domain-list-community"]
+flowchart LR
+    V["V2Fly DLC<br/>google-deepmind<br/>anthropic"]
+    V --> R["RunetFreedom<br/>SRS"] --> M["Master-Yoba<br/>RULE-SET"] --> SR["Shadowrocket"]
+    V --> S["Surge Geosite<br/>RULE-SET"] -.-> SR
+    V --> X["XTLS<br/>geosite.dat"] --> UI["Xray в 3x-ui"]
+    Z["zerikc/router"] --> T["google.txt<br/>claude.txt"] --> KE["Keenetic<br/>Маршруты DNS"]
 
-    D["google-deepmind"]
-    C["anthropic"]
-
-    V --> D
-    V --> C
-
-    D --> S["Surge Geosite"]
-    C --> S
-
-    Z["zerikc/router"] --> T["google.txt и claude.txt"]
-
-    D --> X["XTLS / geosite.dat"]
-    C --> X
-
-    S --> SR["Shadowrocket<br/>RULE-SET"]
-    T --> KE["Keenetic<br/>Маршруты DNS"]
-    X --> UI["3x-ui<br/>geosite:category"]
-
-    style V fill:#dcfce7,stroke:#16a34a,color:#14532d
-    style Z fill:#dcfce7,stroke:#16a34a,color:#14532d
-    style SR fill:#dbeafe,stroke:#2563eb,color:#172554
-    style KE fill:#dbeafe,stroke:#2563eb,color:#172554
-    style UI fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef provider fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef data fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef client fill:#fef3c7,stroke:#d97706,color:#78350f
+    class V,Z provider
+    class R,M,S,X,T data
+    class SR,UI,KE client

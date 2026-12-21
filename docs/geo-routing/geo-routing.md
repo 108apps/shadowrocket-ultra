@@ -6,98 +6,137 @@
 
 ## 1. Общая схема зависимостей
 
+Слева направо — поставщик, формат данных и клиент.
+Пунктиром показаны источники, которые нужно выбрать отдельно.
+Для Shadowrocket показаны список доменов и база геолокации IP,
+для Keenetic — ручной импорт, для 3x-ui — релиз проекта и варианты замены или дополнения баз.
+
 ```mermaid
-flowchart TD
-    subgraph SOURCE["① Источники данных"]
-        V["V2Fly DLC<br/>Домены сервисов"]
-        I["IPinfo Lite<br/>Геолокация IP"]
-        M["MaxMind GeoLite2"]
-        D["RunetFreedom<br/>russia-domains-list"]
-        A["AntiFilter"]
-        C["AntiFilter Community"]
-        F["Re:filter"]
-        Z["zerikc/router"]
-    end
+flowchart LR
+    MY["Master-Yoba"] --> CAT["category-ru<br/>RULE-SET"] --> SR["Shadowrocket"]
+    P["P3TERX"] -.-> MM["MaxMind GeoLite2<br/>Country · MMDB"] --> SR
 
-    subgraph BUILD["② Подготовка правил"]
-        X["XTLS / Xray-rules-dat"]
-        S["Surge Geosite"]
-        R["RunetFreedom<br/>russia-v2ray-rules-dat"]
-        MY["Master-Yoba<br/>shadowrocket-rules"]
-        P["Зеркало P3TERX/GeoLite.mmdb"]
-    end
+    Z["zerikc/router"] --> TXT["TXT<br/>Домены"] --> K["KeeneticOS 5.2.2"]
+    Z --> BAT["BAT<br/>Подсети IPv4"] --> K
 
-    subgraph CLIENTS["③ Потребители"]
-        SR["Shadowrocket"]
-        KE["KeeneticOS 5.2.2"]
-        UI["3x-ui / Xray"]
-    end
+    L["Loyalsoldier"] --> DAT["geoip.dat<br/>geosite.dat"] --> X["Xray в 3x-ui"]
+    T["XTLS"] -.-> DAT
+    R["RunetFreedom"] -.-> RU["geoip_RU.dat<br/>geosite_RU.dat"] --> X
 
-    V --> X
-    I --> X
-    D --> X
-    A --> X
-    C --> X
-    F --> X
-
-    V --> R
-    D --> R
-    A --> R
-    C --> R
-    F --> R
-
-    V --> S
-    M --> P
-
-    S -->|"RULE-SET"| SR
-    R --> MY
-    MY -.->|"RULE-SET, опционально"| SR
-    P -->|"Country и ASN (MMDB)"| SR
-    Z -->|"Готовые TXT и BAT"| KE
-    X -->|"geoip.dat / geosite.dat"| UI
-
-    style V fill:#dbeafe,stroke:#2563eb,color:#172554
-    style M fill:#dbeafe,stroke:#2563eb,color:#172554
-    style I fill:#dbeafe,stroke:#2563eb,color:#172554
-    style D fill:#dbeafe,stroke:#2563eb,color:#172554
-    style A fill:#dbeafe,stroke:#2563eb,color:#172554
-    style C fill:#dbeafe,stroke:#2563eb,color:#172554
-    style F fill:#dbeafe,stroke:#2563eb,color:#172554
-    style Z fill:#dbeafe,stroke:#2563eb,color:#172554
-    style X fill:#dcfce7,stroke:#16a34a,color:#14532d
-    style R fill:#dcfce7,stroke:#16a34a,color:#14532d
-    style MY fill:#dcfce7,stroke:#16a34a,color:#14532d
-    style SR fill:#fef3c7,stroke:#d97706,color:#78350f
-    style KE fill:#fef3c7,stroke:#d97706,color:#78350f
-    style UI fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef provider fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef data fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef client fill:#fef3c7,stroke:#d97706,color:#78350f
+    class MY,P,Z,L,T,R provider
+    class CAT,MM,TXT,BAT,DAT,RU data
+    class SR,K,X client
 ```
+
+**Проверка от 21.12.2026.**
+Сверены сборки поставщиков.
+На конкретном устройстве проверяйте URL обновления, имя файла и его версию.
+Для проверки базы DAT сравните её SHA-256 с контрольной суммой файла из того же выпуска поставщика.
 
 ## 2. Источники данных
 
-| Источник               | За что отвечает                             | Статус         |
-| ---------------------- | ------------------------------------------- | -------------- |
-| [V2Fly DLC]            | Домены сервисов                             | 🟢 Основной    |
-| [IPinfo Lite]          | География IP-адресов для Xray               | 🟢 Основной    |
-| [russia-domains-list]  | Домены для доступа из РФ                    | 🟢 Через XTLS  |
-| [AntiFilter]           | Блокировки РФ                               | 🟢 Через XTLS  |
-| [AntiFilter Community] | Блокировки РФ по данным сообщества          | 🟢 Через XTLS  |
-| [Re:filter]            | Блокировки РФ                               | 🟢 Через XTLS  |
-| [Netify]               | Проверка покрытия доменов                   | 🔵 Контрольный |
-| [MaxMind]              | География IP-адресов и ASN для Shadowrocket | 🟢 Основной    |
+### Кто кому поставляет данные
+
+| Источник              | Что поставляет                                   | Кто использует                                  |
+| --------------------- | ------------------------------------------------ | ----------------------------------------------- |
+| [V2Fly DLC]           | Домены сервисов и [category-ru]                  | XTLS, RunetFreedom, Loyalsoldier, Surge Geosite |
+| [russia-domains-list] | Домены для доступа с российского IP              | XTLS и RunetFreedom                             |
+| [IPinfo Lite]         | География IP-адресов                             | XTLS                                            |
+| [MaxMind]             | GeoLite2 Country и ASN                           | P3TERX и [Loyalsoldier/geoip]                   |
+| [Loyalsoldier/geoip]  | GeoIP на основе GeoLite2 с изменениями           | [Loyalsoldier DAT] и [GeoIP RunetFreedom]       |
+| [RunetFreedom]        | Базы DAT и правила sing-box в формате SRS        | 3x-ui (отдельные DAT) и [Master-Yoba] (SRS)     |
+| [hxehex]              | Мобильные списки доступных доменов и подсетей РФ | Master-Yoba (домены) и RunetFreedom (подсети)   |
+| [Netify]              | Сведения о доменах сервисов                      | Ручная проверка покрытия                        |
 
 [V2Fly DLC]:            https://github.com/v2fly/domain-list-community
-[IPinfo Lite]:          https://ipinfo.io/
-[russia-domains-list]:  https://github.com/runetfreedom/russia-domains-list
-[AntiFilter]:           https://antifilter.download/
-[AntiFilter Community]: https://community.antifilter.download/
-[Re:filter]:            https://github.com/1andrevich/Re-filter-lists
-[Netify]:               https://www.netify.ai/
+[category-ru]:          https://github.com/v2fly/domain-list-community/blob/master/data/category-ru
+[russia-domains-list]:  https://github.com/runetfreedom/russia-domains-list/blob/main/ru-available-only-inside
+[IPinfo Lite]:          https://ipinfo.io/lite
 [MaxMind]:              https://www.maxmind.com/
+[Loyalsoldier/geoip]:   https://github.com/Loyalsoldier/geoip/blob/master/config.json
+[Loyalsoldier DAT]:     https://github.com/Loyalsoldier/v2ray-rules-dat/blob/master/.github/workflows/run.yml
+[GeoIP RunetFreedom]:   https://github.com/runetfreedom/russia-blocked-geoip/blob/main/config.json
+[hxehex]:               https://github.com/hxehex/russia-mobile-internet-whitelist
+[Netify]:               https://www.netify.ai/
 
-XTLS использует список `ru-available-only-inside` из [russia-domains-list]
-для категории `geosite:available-only-in-ru`.
-XTLS и [RunetFreedom] получают списки блокировок напрямую
-из AntiFilter, AntiFilter Community и Re:filter.
+### Откуда берутся списки блокировок РФ
+
+[AntiFilter] публикует данные реестра РКН и IP-адреса, полученные при разрешении доменов.
+[AntiFilter Community] собирает предложения участников отдельно.
+[Re:filter] [фильтрует домены AntiFilter], проверяет доступность
+и [объединяет результат] со списком своего сообщества и [измерениями OONI] из РФ.
+
+```mermaid
+flowchart LR
+    R["Реестр РКН"] --> A["AntiFilter<br/>domains.lst"]
+    A --> F["Re:filter<br/>Фильтрация и проверки"]
+    F --> D["Re:filter<br/>domains_all.lst"]
+    O["Измерения OONI<br/>из РФ"] --> D
+    C["Сообщество Re:filter<br/>community.lst"] --> D
+
+    classDef source fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef data fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class R,O,C source
+    class A,F,D data
+```
+
+Совпадение домена в AntiFilter и Re:filter может иметь один источник.
+В `domains_all.lst` уже входит `community.lst` проекта Re:filter.
+Там встречаются и сервисы, которые сами ограничивают доступ с российских IP.
+[Аномалия OONI] сама по себе не доказывает блокировку у конкретного оператора.
+
+[AntiFilter]:                  https://antifilter.download/
+[AntiFilter Community]:        https://community.antifilter.download/
+[Re:filter]:                   https://github.com/1andrevich/Re-filter-lists
+[фильтрует домены AntiFilter]: https://github.com/1andrevich/Re-filter-lists/blob/main/src/step1-download-and-word-filter.py
+[объединяет результат]:        https://github.com/1andrevich/Re-filter-lists/blob/main/src/step%205%20ooni%20list/domain_sum.py
+[измерениями OONI]:            https://github.com/1andrevich/Re-filter-lists/blob/main/src/step%205%20ooni%20list/ooni_list.py
+[Аномалия OONI]:               https://ooni.org/nettest/web-connectivity/
+
+### Какие категории РФ попадают в базы
+
+У RunetFreedom `geosite:ru-blocked` и `geoip:ru-blocked` используют разные источники.
+
+| База    | Данные                                          | XTLS                   | RunetFreedom               |
+| ------- | ----------------------------------------------- | ---------------------- | -------------------------- |
+| GeoSite | Домены российских сервисов и зон V2Fly          | `category-ru`          | `category-ru`              |
+| GeoSite | Доступ с российского IP по russia-domains-list  | `available-only-in-ru` | `ru-available-only-inside` |
+| GeoSite | Объединение двух предыдущих категорий           | `located-in-ru`        | —                          |
+| GeoSite | AntiFilter Community и Re:filter, домены        | `blocked-in-ru`        | `ru-blocked`               |
+| GeoSite | Те же домены плюс полный список AntiFilter      | `blocked-in-ru-expand` | `ru-blocked-all`           |
+| GeoIP   | Сети РФ по геолокации                           | `in-ru` (IPinfo Lite)  | `ru` (через Loyalsoldier)  |
+| GeoIP   | IP и подсети AntiFilter, дополнительные сети    | `blacklist-ru`         | `ru-blocked`               |
+| GeoIP   | IP и подсети AntiFilter Community               | `blacklist-ru`         | `ru-blocked-community`     |
+| GeoIP   | Подсети Re:filter из `ipsum.lst`                | `blacklist-ru`         | `re-filter`                |
+| GeoIP   | Мобильные подсети hxehex из `cidrwhitelist.txt` | —                      | `ru-whitelist`             |
+
+- **Российские домены.** [category-ru] включает доменные зоны и списки сервисов V2Fly.
+  В [russia-domains-list] к категории V2Fly `category-gov-ru` добавлены отдельные домены,
+  в том числе `rzd.ru` и `yandex.ru`.
+  Для Яндекса автор указывает частые CAPTCHA.
+  Принадлежность домена к списку не гарантирует, что он недоступен из-за рубежа.
+- **Блокировки доменов.** [Сборка XTLS] отдельно загружает
+  и `domains_all.lst`, и `community.lst` проекта Re:filter.
+  [Сборка RunetFreedom] использует `domains_all.lst`.
+  В XTLS категория `blocked-in-ru-expand` доступна в [расширенной базе] `geosite-expand.dat`.
+- **GeoIP.** [XTLS] объединяет `ipresolve.lst` и `subnet.lst` от AntiFilter,
+  `community.lst` от AntiFilter Community и `ipsum.lst` от Re:filter, добавляя префиксы Telegram.
+  [GeoIP RunetFreedom] хранит списки раздельно
+  и добавляет префиксы Telegram в обе категории AntiFilter.
+  [Re:filter собирает IP] из результатов DNS, списков сообщества и сетей отдельных сервисов.
+  Один IP может обслуживать несколько доменов.
+- **Мобильные сети.** [Сборка Master-Yoba] отдельно преобразует `whitelist.txt` от hxehex
+  в `geosite-ru-mobile-whitelist.list`.
+  Доступность зависит от оператора и региона.
+
+[Сборка XTLS]:           https://github.com/XTLS/Xray-rules-dat/blob/geosite/scripts/bash/download-list-ru.sh
+[Сборка RunetFreedom]:   https://github.com/runetfreedom/russia-blocked-geosite/blob/main/.github/workflows/build.yml
+[расширенной базе]:      https://github.com/XTLS/Xray-rules-dat/blob/geosite/README_ru-RU.md
+[XTLS]:                  https://github.com/XTLS/Xray-rules-dat/blob/geoip/config-geoip-in.json
+[Re:filter собирает IP]: https://github.com/1andrevich/Re-filter-lists/blob/main/.github/workflows/build.yml
 
 ## 3. Готовые решения
 
@@ -110,6 +149,15 @@ XTLS и [RunetFreedom] получают списки блокировок нап
 
 [Каталог zerikc/router]:           https://github.com/zerikc/router/blob/main/lists/README.md
 [Готовые BAT для Telegram и Meta]: https://github.com/zerikc/router
+
+В [каталоге zerikc/router][Каталог zerikc/router] указаны источники каждого TXT.
+Пометка `legacy` означает, что записи сохранены из старых списков без повторной проверки.
+Автор сверял BAT с [сетями Telegram] и [анонсами AS32934 в RIPEstat] для Meta.
+Оба BAT содержат только IPv4.
+Для IPv6 нужны отдельные маршруты.
+
+[сетями Telegram]:             https://core.telegram.org/resources/cidr.txt
+[анонсами AS32934 в RIPEstat]: https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934
 
 **Настройка и проверка [маршрутов DNS]**
 
@@ -150,17 +198,54 @@ XTLS и [RunetFreedom] получают списки блокировок нап
 
 ### Shadowrocket и 3x-ui
 
-| Проект                | Назначение                                                |
-| --------------------- | --------------------------------------------------------- |
-| [Surge Geosite]       | Доменные RULE-SET для Shadowrocket                        |
-| [XTLS/Xray-rules-dat] | Готовые базы `geoip.dat` и `geosite.dat` для 3x-ui / Xray |
-| [RunetFreedom]        | Сборка GeoSite и GeoIP для [Master-Yoba]                  |
-| [P3TERX/GeoLite.mmdb] | Зеркало баз MaxMind GeoLite2 для Shadowrocket             |
+| Проект                | Назначение                                              |
+| --------------------- | ------------------------------------------------------- |
+| [Master-Yoba]         | Преобразование SRS RunetFreedom в RULE-SET Shadowrocket |
+| [Surge Geosite]       | Альтернативные RULE-SET для проверки в Shadowrocket     |
+| [XTLS/Xray-rules-dat] | Базы Xray с региональными категориями РФ                |
+| [RunetFreedom]        | Базы DAT для 3x-ui и файлы SRS для [Master-Yoba]        |
+| [P3TERX/GeoLite.mmdb] | Зеркало баз MaxMind GeoLite2 для Shadowrocket           |
 
 [Surge Geosite]:       https://github.com/xxxbrian/Surge-Geosite
+[Master-Yoba]:         https://github.com/Master-Yoba/shadowrocket-rules
 [XTLS/Xray-rules-dat]: https://github.com/XTLS/Xray-rules-dat
 [RunetFreedom]:        https://github.com/runetfreedom/russia-v2ray-rules-dat
 [P3TERX/GeoLite.mmdb]: https://github.com/P3TERX/GeoLite.mmdb
+
+**Откуда берутся доменные правила Shadowrocket**
+
+Цепочка поставки — [category-ru] V2Fly → [GeoSite RunetFreedom][Сборка RunetFreedom]
+→ [преобразование DAT в SRS] → [сборка Master-Yoba] → [готовый список].
+Категории блокировок и мобильные списки приходят отдельными файлами.
+
+[Surge Geosite] преобразует категории [V2Fly DLC] в RULE-SET.
+В режиме `balanced` по умолчанию он упрощает часть регулярных выражений и пропускает другие.
+
+[преобразование DAT в SRS]:  https://github.com/runetfreedom/russia-v2ray-rules-dat/blob/main/.github/workflows/build.yml
+[сборка Master-Yoba]:        https://github.com/Master-Yoba/shadowrocket-rules/blob/main/.github/workflows/build.yml
+[готовый список]:            https://github.com/Master-Yoba/shadowrocket-rules/blob/release/rules-geosite/geosite-category-ru.list
+
+**Какие базы читает Xray**
+
+| Поставка                  | Файлы в каталоге ресурсов Xray   | Откуда берутся данные                               |
+| ------------------------- | -------------------------------- | --------------------------------------------------- |
+| [Xray-core]               | `geoip.dat`, `geosite.dat`       | XTLS GeoIP Lite и GeoSite Standard                  |
+| [Сборка релиза 3x-ui]     | `geoip.dat`, `geosite.dat`       | [Loyalsoldier DAT] заменяет обе базы из архива Xray |
+| [Обновление RU в x-ui.sh] | `geoip_RU.dat`, `geosite_RU.dat` | [RunetFreedom], отдельно от основных баз            |
+
+Для категорий XTLS в 3x-ui проверьте, что загружены именно базы [XTLS/Xray-rules-dat].
+Обновление основных файлов через `x-ui.sh` снова загрузит Loyalsoldier.
+В XTLS GeoIP Lite `geoip:ru` — псевдоним `geoip:in-ru`.
+Для географии всех стран нужна версия Full.
+
+Если выбран отдельный файл RunetFreedom, используйте [синтаксис Xray]
+`ext:geosite_RU.dat:ru-blocked` для доменов или `ext:geoip_RU.dat:ru-blocked` для IP.
+Обычное правило `geosite:ru-blocked` ищет категорию в основном `geosite.dat`.
+
+[Xray-core]:               https://github.com/XTLS/Xray-core/blob/main/.github/workflows/scheduled-assets-update.yml
+[Сборка релиза 3x-ui]:     https://github.com/MHSanaei/3x-ui/blob/main/.github/workflows/release.yml
+[Обновление RU в x-ui.sh]: https://github.com/MHSanaei/3x-ui/blob/main/x-ui.sh
+[синтаксис Xray]:          https://xtls.github.io/en/config/routing.html
 
 **Настройка GeoLite2 в Shadowrocket**
 
@@ -183,6 +268,7 @@ XTLS и [RunetFreedom] получают списки блокировок нап
 Более высокая точность геолокации по РФ не подтверждена.
 
 Для `GEOIP,RU,DIRECT` достаточно Country.
+Shadowrocket применяет первое совпавшее правило.
 Если отдельные сервисы должны всегда идти через прокси,
 разместить их правила выше `GEOIP,RU,DIRECT`.<br>
 MaxMind и IPinfo Lite могут относить один и тот же IP-адрес к разным странам,
@@ -194,85 +280,84 @@ MaxMind и IPinfo Lite могут относить один и тот же IP-а
 ## 4. Пример на Google DeepMind и Claude
 
 ```mermaid
-flowchart TD
-    V["V2Fly/domain-list-community"]
+flowchart LR
+    V["V2Fly DLC<br/>google-deepmind<br/>anthropic"]
+    V --> R["RunetFreedom<br/>SRS"] --> M["Master-Yoba<br/>RULE-SET"] --> SR["Shadowrocket"]
+    V --> S["Surge Geosite<br/>RULE-SET"] -.-> SR
+    V --> X["XTLS<br/>geosite.dat"] --> UI["Xray в 3x-ui"]
+    Z["zerikc/router"] --> T["google.txt<br/>claude.txt"] --> KE["Keenetic<br/>Маршруты DNS"]
 
-    D["google-deepmind"]
-    C["anthropic"]
-
-    V --> D
-    V --> C
-
-    D --> S["Surge Geosite"]
-    C --> S
-
-    Z["zerikc/router"] --> T["google.txt и claude.txt"]
-
-    D --> X["XTLS / geosite.dat"]
-    C --> X
-
-    S --> SR["Shadowrocket<br/>RULE-SET"]
-    T --> KE["Keenetic<br/>Маршруты DNS"]
-    X --> UI["3x-ui<br/>geosite:category"]
-
-    style V fill:#dcfce7,stroke:#16a34a,color:#14532d
-    style Z fill:#dcfce7,stroke:#16a34a,color:#14532d
-    style SR fill:#dbeafe,stroke:#2563eb,color:#172554
-    style KE fill:#dbeafe,stroke:#2563eb,color:#172554
-    style UI fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef provider fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef data fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef client fill:#fef3c7,stroke:#d97706,color:#78350f
+    class V,Z provider
+    class R,M,S,X,T data
+    class SR,UI,KE client
 ```
 
 | Платформа       | Google DeepMind            | Claude                   |
 | --------------- | -------------------------- | ------------------------ |
 | Категории V2Fly | [V2Fly][v2fly-deepmind]    | [V2Fly][v2fly-claude]    |
-| Shadowrocket    | [RULE-SET][surge-deepmind] | [RULE-SET][surge-claude] |
+| Master-Yoba     | [RULE-SET][my-deepmind]    | [RULE-SET][my-claude]    |
+| Surge Geosite   | [RULE-SET][surge-deepmind] | [RULE-SET][surge-claude] |
 | Keenetic        | [google.txt]               | [claude.txt]             |
 | 3x-ui           | `geosite:google-deepmind`  | `geosite:anthropic`      |
 
 [v2fly-deepmind]: https://github.com/v2fly/domain-list-community/blob/master/data/google-deepmind
 [v2fly-claude]:   https://github.com/v2fly/domain-list-community/blob/master/data/anthropic
+[my-deepmind]:    https://raw.githubusercontent.com/Master-Yoba/shadowrocket-rules/release/rules-geosite/geosite-google-deepmind.list
+[my-claude]:      https://raw.githubusercontent.com/Master-Yoba/shadowrocket-rules/release/rules-geosite/geosite-anthropic.list
 [surge-deepmind]: https://surge.bojin.co/geosite/google-deepmind
 [surge-claude]:   https://surge.bojin.co/geosite/anthropic
 [google.txt]:     https://github.com/zerikc/router/blob/main/lists/ai/google.txt
 [claude.txt]:     https://github.com/zerikc/router/blob/main/lists/ai/claude.txt
 
+Для Shadowrocket показаны два варианта подключения этих сервисов.
+Совместимость правил Surge Geosite с клиентом нужно проверить на устройстве.
 Списки zerikc отличаются от категорий V2Fly.
+Для `google.txt` в каталоге указаны `legacy` и [google_ai.lst] от itdoginfo,
+для `claude.txt` — только `legacy`.
 При сверке в `google.txt` отсутствовал `gemini.gstatic.com`, а в `claude.txt` — `claude.app`.
 Если нужны эти домены, проверить актуальные файлы
 и при необходимости добавить отдельный список с тем же маршрутом.
 
+[google_ai.lst]: https://github.com/itdoginfo/allow-domains/blob/e89e5a8957989faefadd37df303f44b669716d52/Services/google_ai.lst
+
 Исходные файлы V2Fly нельзя вставлять в Keenetic как готовый TXT.
 Они содержат комментарии, атрибуты и правила вроде `full:ai.google.dev`.
 После удаления `full:` Keenetic включит и поддомены.
-Для примеров 3x-ui требуется база `geosite.dat` от XTLS.
+Для примеров 3x-ui проверьте наличие обеих категорий в установленном `geosite.dat`.
 
 ## 5. Дополнительные проекты
 
 | Проект                       | Причина                                            |
 | ---------------------------- | -------------------------------------------------- |
 | Blackmatrix7                 | Дополнительная независимая классификация сервисов  |
-| Loyalsoldier/v2ray-rules-dat | Дублирует роль XTLS                                |
+| [itdoginfo/allow-domains]    | Сверка списков для доступа из РФ и из-за рубежа    |
 | MetaCubeX                    | Преимущественно другая клиентская экосистема       |
-| [Master-Yoba]                | Дополнительная цепочка преобразования RunetFreedom |
 | [Маршрутизатор]              | Удобен для визуального просмотра категорий         |
 
-[Master-Yoba]:   https://github.com/Master-Yoba/shadowrocket-rules
-[Маршрутизатор]: https://routeruls.site/geosite/
+У [itdoginfo/allow-domains] список `Russia/inside-raw.lst` предназначен для пользователей в РФ,
+а `Russia/outside-raw.lst` — для доступа к российским сервисам из-за рубежа.
+Используйте их для поиска пропусков с учётом страны выхода.
+
+[itdoginfo/allow-domains]: https://github.com/itdoginfo/allow-domains
+[Маршрутизатор]:           https://routeruls.site/geosite/
 
 ## 6. Итоговый минимальный стек
 
-| Задача                                    | Выбор                                     |
-| ----------------------------------------- | ----------------------------------------- |
-| Источник GeoSite для Xray и Surge Geosite | **V2Fly**                                 |
-| Региональные данные РФ                    | **XTLS** с `russia-domains-list`          |
-| Shadowrocket GeoSite                      | **Surge Geosite**                         |
-| Shadowrocket GeoIP                        | **MaxMind GeoLite2 Country через P3TERX** |
-| Shadowrocket ASN (при необходимости)      | **MaxMind GeoLite2 ASN через P3TERX**     |
-| Keenetic, домены                          | **zerikc/router → Маршруты DNS**          |
-| Keenetic, IP-сети сервисов                | **zerikc/router → импорт BAT**            |
-| 3x-ui GeoSite                             | **XTLS**                                  |
-| 3x-ui GeoIP                               | **IPinfo Lite через XTLS**                |
-| Проверка покрытия доменов                 | **Netify**                                |
+| Задача                               | Выбор                                     |
+| ------------------------------------ | ----------------------------------------- |
+| Базовые доменные категории сервисов  | **V2Fly**                                 |
+| Shadowrocket, `category-ru`          | **RunetFreedom → Master-Yoba**            |
+| Shadowrocket GeoIP                   | **MaxMind GeoLite2 Country через P3TERX** |
+| Shadowrocket ASN (при необходимости) | **MaxMind GeoLite2 ASN через P3TERX**     |
+| Keenetic, домены                     | **zerikc/router → Маршруты DNS**          |
+| Keenetic, IP-сети сервисов           | **zerikc/router → импорт BAT**            |
+| 3x-ui, базы из релиза панели         | **Loyalsoldier**                          |
+| Xray, доменные категории РФ от XTLS  | **XTLS GeoSite Standard**                 |
+| Xray, география IP для РФ от XTLS    | **IPinfo Lite через XTLS GeoIP Lite**     |
+| Проверка покрытия доменов            | **Netify**                                |
 
 Списки разных платформ могут отличаться по составу, времени обновления и обработке поддоменов.
 Совместимость Surge Geosite с Shadowrocket и автоматическое обновление списков
