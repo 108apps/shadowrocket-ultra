@@ -1,0 +1,17 @@
+# Дополнительные домены российских сервисов вне category-ru.
+# Выборка из RUSSIA.list (@zeklop)
+# https://github.com/zeklop/shadowrocket-configs/blob/main/RUSSIA.list
+
+DOMAIN-SUFFIX,12storeez.com
+DOMAIN-SUFFIX,detmir.com
+DOMAIN-SUFFIX,detmir.st
+DOMAIN-SUFFIX,fundayshop.com
+DOMAIN-SUFFIX,goldapple.com
+DOMAIN-SUFFIX,kari.com
+DOMAIN-SUFFIX,kuper.tech
+DOMAIN-SUFFIX,lime-shop.com
+DOMAIN-SUFFIX,magnit.tech
+DOMAIN-SUFFIX,melonfashion.com
+DOMAIN-SUFFIX,samokat.tech
+DOMAIN-SUFFIX,sportmaster.com
+DOMAIN-SUFFIX,sunlight.net
