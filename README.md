@@ -4,6 +4,10 @@ This repository contains Shadowrocket routing rules, DNS settings, and technical
 for network research and administration.<br>
 It does not provide network access services or subscriptions.
 
+The documentation in [`docs/`][docs] is the source of truth for this repository.
+Document changes there first, then update profiles, rule lists and other files to match.
+If they disagree, follow the documentation.
+
 The production profile uses the first matching rule
 to route connections directly, forward them through a user-configured proxy, or reject them.<br>
 Unmatched connections use the proxy (`FINAL,PROXY`).
@@ -11,7 +15,8 @@ Unmatched connections use the proxy (`FINAL,PROXY`).
 — [108apps-geo-prod.conf][profile] production profile.<br>
 — [108apps-extended.conf][extension] extended profile, import separately.
 
-[profile]: https://raw.githubusercontent.com/108apps/shadowrocket-ultra/refs/heads/main/build/108apps-geo-prod.conf
+[docs]:      docs/
+[profile]:   https://raw.githubusercontent.com/108apps/shadowrocket-ultra/refs/heads/main/build/108apps-geo-prod.conf
 [extension]: https://raw.githubusercontent.com/108apps/shadowrocket-ultra/refs/heads/main/build/108apps-extended.conf
 
 — `src/108apps-develop-next.conf` experimental configuration, may be unstable.
@@ -21,7 +26,7 @@ Unmatched connections use the proxy (`FINAL,PROXY`).
 The production profile is based on work by
 [misha-tgshv][misha-configs] and [zeklop][zeklop-configs].
 
-[misha-configs]: https://github.com/misha-tgshv/shadowrocket-configuration-file
+[misha-configs]:  https://github.com/misha-tgshv/shadowrocket-configuration-file
 [zeklop-configs]: https://github.com/zeklop/shadowrocket-configs
 
 ### Legal information
@@ -50,7 +55,7 @@ The production profile is based on work by
 
 ### Лицензирование
 
-Проект распространяется по [лицензии MIT](LICENSE).
+Проект распространяется по [лицензии MIT][license].
 Для сторонних конфигураций, наборов правил и документации действуют их собственные условия.
 
 </details>
@@ -79,10 +84,12 @@ compatibility, or fitness for a particular purpose.
 
 ### Licensing
 
-The project uses the [MIT License](LICENSE).
+The project uses the [MIT License][license].
 Third-party configurations, rule sets and documentation remain subject to their own terms.
 
 </details>
+
+[license]: LICENSE
 
 ---
 
