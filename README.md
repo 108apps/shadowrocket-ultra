@@ -17,7 +17,7 @@ Unmatched connections use the proxy (`FINAL,PROXY`).
 ### Experimental
 
 These experimental configurations may be unstable.<br>
-— 108apps-geo-develop.conf (develop-next) uses [Surge Geosite category-ru](https://surge.bojin.co/geosite/category-ru) and [domains-ru-extra.list](build/rules/domains-ru-extra.list) for direct routing, with a proxy override for `habr.com`.
+— 108apps-geo-develop.conf (develop-next) uses [Master-Yoba category-ru](https://raw.githubusercontent.com/Master-Yoba/shadowrocket-rules/release/rules-geosite/geosite-category-ru.list) and [domains-ru-extra.list](build/rules/domains-ru-extra.list) for direct routing, with a proxy override for `habr.com`.
 It uses [domains-ipchecker-ru.list](build/rules/domains-ipchecker-ru.list) for selected Russian app endpoints and blocks ads and trackers using [domains-trackers.list](build/rules/domains-trackers.list);<br>
 — (draft)108apps-geo-blocked.conf (unstable).
 
