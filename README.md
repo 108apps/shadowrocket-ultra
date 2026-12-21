@@ -14,11 +14,7 @@ Unmatched connections use the proxy (`FINAL,PROXY`).
 [profile]: https://raw.githubusercontent.com/108apps/shadowrocket-ultra/refs/heads/main/build/108apps-geo-prod.conf
 [extension]: https://raw.githubusercontent.com/108apps/shadowrocket-ultra/refs/heads/main/build/108apps-extended.conf
 
-### Experimental
-
-This experimental configuration may be unstable.<br>
-— 108apps-develop-next.conf uses [Master-Yoba category-ru](https://raw.githubusercontent.com/Master-Yoba/shadowrocket-rules/release/rules-geosite/geosite-category-ru.list) and [domains-ru-extra.list](build/rules/domains-ru-extra.list) for direct routing, with a proxy override for `habr.com`.
-Its DNS settings omit Google resolvers. It uses [domains-ipchecker-ru.list](build/rules/domains-ipchecker-ru.list) for selected Russian app endpoints and blocks ads and trackers using [domains-trackers.list](build/rules/domains-trackers.list).
+— `src/108apps-develop-next.conf` experimental configuration, may be unstable.
 
 ### Sources
 
