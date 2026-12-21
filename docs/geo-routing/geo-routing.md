@@ -6,22 +6,125 @@
 
 ## 1. Общая схема зависимостей
 
-Слева направо — поставщик, формат данных и клиент.
+У каждого правила есть цепочка: первоисточник → производная сборка или зеркало → готовый файл → клиент.
+Источник правды находится только в начале цепочки: исправлять данные и искать причину расхождения
+нужно в первоисточнике или в сборке, а зеркала и готовые файлы для клиента лишь повторяют уже собранное.
+
+На схеме синие блоки со звездой ★ — источники правды, зелёные с ↻ — производные сборки и зеркала,
+жёлтые — клиенты. Источники разделены на иностранные, основные российские и дополнительные российские.
+Сплошные стрелки показывают основные поставки, пунктир — необязательные или дополнительные.
+Истина движется сверху вниз: от первоисточников через сборки к клиентам.
+
+```mermaid
+flowchart TD
+    subgraph FOREIGN["Иностранные источники"]
+        V["★ V2Fly DLC<br/>домены сервисов и зоны РФ"]
+        MM["★ MaxMind GeoLite2<br/>страны и ASN IP"]
+        IPI["★ IPinfo Lite<br/>география IP"]
+    end
+
+    subgraph RUMAIN["Российские источники — основные"]
+        RDL["★ russia-domains-list<br/>домены только из РФ"]
+        AF["★ AntiFilter / Re:filter<br/>блокировки и IP-сети РФ"]
+    end
+
+    subgraph RUADD["Российские источники — дополнительные"]
+        HX["★ hxehex<br/>мобильные сети РФ"]
+        AFC["★ AntiFilter Community<br/>списки сообщества"]
+    end
+
+    subgraph BUILDS["Производные сборки и зеркала"]
+        XT["↻ XTLS<br/>geosite и geoip.dat"]
+        RF["↻ RunetFreedom<br/>DAT и SRS"]
+        LS["↻ Loyalsoldier<br/>geoip и DAT"]
+        MY["↻ Master-Yoba<br/>RULE-SET"]
+        SG["↻ Surge Geosite<br/>RULE-SET"]
+        P3["↻ P3TERX<br/>зеркало GeoLite2"]
+        ZR["↻ zerikc/router<br/>готовые TXT и BAT"]
+    end
+
+    subgraph CLIENTS["Клиенты"]
+        X3["Xray в 3x-ui"]
+        SR["Shadowrocket"]
+        KN["KeeneticOS 5.2.2"]
+    end
+
+    V --> XT
+    V --> RF
+    V --> LS
+    V --> SG
+    MM --> LS
+    MM --> P3
+    IPI --> XT
+    RDL --> XT
+    RDL --> RF
+    AF --> XT
+    AF --> RF
+    HX --> RF
+    HX --> MY
+    AFC --> XT
+    AFC --> RF
+    LS --> RF
+    RF --> MY
+    MY --> SR
+    P3 --> SR
+    SG -.-> SR
+    ZR --> KN
+    LS --> X3
+    XT -.-> X3
+    RF -.-> X3
+
+    FOREIGN ~~~ RUMAIN
+    RUMAIN ~~~ RUADD
+    RUADD ~~~ BUILDS
+    BUILDS ~~~ CLIENTS
+
+    classDef source fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#172554
+    classDef build fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef client fill:#fef3c7,stroke:#d97706,color:#78350f
+    class V,RDL,AF,IPI,MM,HX,AFC source
+    class XT,RF,LS,MY,SG,P3,ZR build
+    class X3,SR,KN client
+    style FOREIGN fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a
+    style RUMAIN fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a
+    style RUADD fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a
+    style BUILDS fill:#f0fdf4,stroke:#86efac,color:#14532d
+    style CLIENTS fill:#f8fafc,stroke:#cbd5e1,color:#334155
+```
+
+Пунктирные ветки — необязательные варианты: Surge Geosite для Shadowrocket,
+базы XTLS или отдельные DAT RunetFreedom для Xray.
+Для Keenetic готовые TXT и BAT публикует `zerikc/router`;
+первоисточники каждого списка указаны в его каталоге.
+Подробные цепочки поставщиков и форматов для каждого клиента — ниже.
+
+**Подробно по клиентам.**
+Сверху вниз — поставщик, формат данных и клиент.
 Пунктиром показаны источники, которые нужно выбрать отдельно.
 Для Shadowrocket показаны список доменов и база геолокации IP,
 для Keenetic — ручной импорт, для 3x-ui — релиз проекта и варианты замены или дополнения баз.
+Первоисточники для этих поставщиков перечислены в таблице раздела 2.
 
 ```mermaid
-flowchart LR
-    MY["Master-Yoba"] --> CAT["category-ru<br/>RULE-SET"] --> SR["Shadowrocket"]
-    P["P3TERX"] -.-> MM["MaxMind GeoLite2<br/>Country · MMDB"] --> SR
+flowchart TD
+    subgraph SRG["Shadowrocket"]
+        direction TB
+        MY["Master-Yoba"] --> CAT["category-ru<br/>RULE-SET"] --> SR["Shadowrocket"]
+        P["P3TERX"] -.-> MM["MaxMind GeoLite2<br/>Country · MMDB"] --> SR
+    end
 
-    Z["zerikc/router"] --> TXT["TXT<br/>Домены"] --> K["KeeneticOS 5.2.2"]
-    Z --> BAT["BAT<br/>Подсети IPv4"] --> K
+    subgraph KG["KeeneticOS 5.2.2"]
+        direction TB
+        Z["zerikc/router"] --> TXT["TXT<br/>Домены"] --> K["KeeneticOS 5.2.2"]
+        Z --> BAT["BAT<br/>Подсети IPv4"] --> K
+    end
 
-    L["Loyalsoldier"] --> DAT["geoip.dat<br/>geosite.dat"] --> X["Xray в 3x-ui"]
-    T["XTLS"] -.-> DAT
-    R["RunetFreedom"] -.-> RU["geoip_RU.dat<br/>geosite_RU.dat"] --> X
+    subgraph XG["Xray в 3x-ui"]
+        direction TB
+        L["Loyalsoldier"] --> DAT["geoip.dat<br/>geosite.dat"] --> X["Xray в 3x-ui"]
+        T["XTLS"] -.-> DAT
+        R["RunetFreedom"] -.-> RU["geoip_RU.dat<br/>geosite_RU.dat"] --> X
+    end
 
     classDef provider fill:#dbeafe,stroke:#2563eb,color:#172554
     classDef data fill:#dcfce7,stroke:#16a34a,color:#14532d
@@ -70,7 +173,7 @@ flowchart LR
 и [объединяет результат] со списком своего сообщества и [измерениями OONI] из РФ.
 
 ```mermaid
-flowchart LR
+flowchart TD
     R["Реестр РКН"] --> A["AntiFilter<br/>domains.lst"]
     A --> F["Re:filter<br/>Фильтрация и проверки"]
     F --> D["Re:filter<br/>domains_all.lst"]
@@ -280,7 +383,7 @@ MaxMind и IPinfo Lite могут относить один и тот же IP-а
 ## 4. Пример на Google DeepMind и Claude
 
 ```mermaid
-flowchart LR
+flowchart TD
     V["V2Fly DLC<br/>google-deepmind<br/>anthropic"]
     V --> R["RunetFreedom<br/>SRS"] --> M["Master-Yoba<br/>RULE-SET"] --> SR["Shadowrocket"]
     V --> S["Surge Geosite<br/>RULE-SET"] -.-> SR

@@ -1,13 +1,22 @@
-flowchart LR
-    MY["Master-Yoba"] --> CAT["category-ru<br/>RULE-SET"] --> SR["Shadowrocket"]
-    P["P3TERX"] -.-> MM["MaxMind GeoLite2<br/>Country · MMDB"] --> SR
+flowchart TD
+    subgraph SRG["Shadowrocket"]
+        direction TB
+        MY["Master-Yoba"] --> CAT["category-ru<br/>RULE-SET"] --> SR["Shadowrocket"]
+        P["P3TERX"] -.-> MM["MaxMind GeoLite2<br/>Country · MMDB"] --> SR
+    end
 
-    Z["zerikc/router"] --> TXT["TXT<br/>Домены"] --> K["KeeneticOS 5.2.2"]
-    Z --> BAT["BAT<br/>Подсети IPv4"] --> K
+    subgraph KG["KeeneticOS 5.2.2"]
+        direction TB
+        Z["zerikc/router"] --> TXT["TXT<br/>Домены"] --> K["KeeneticOS 5.2.2"]
+        Z --> BAT["BAT<br/>Подсети IPv4"] --> K
+    end
 
-    L["Loyalsoldier"] --> DAT["geoip.dat<br/>geosite.dat"] --> X["Xray в 3x-ui"]
-    T["XTLS"] -.-> DAT
-    R["RunetFreedom"] -.-> RU["geoip_RU.dat<br/>geosite_RU.dat"] --> X
+    subgraph XG["Xray в 3x-ui"]
+        direction TB
+        L["Loyalsoldier"] --> DAT["geoip.dat<br/>geosite.dat"] --> X["Xray в 3x-ui"]
+        T["XTLS"] -.-> DAT
+        R["RunetFreedom"] -.-> RU["geoip_RU.dat<br/>geosite_RU.dat"] --> X
+    end
 
     classDef provider fill:#dbeafe,stroke:#2563eb,color:#172554
     classDef data fill:#dcfce7,stroke:#16a34a,color:#14532d
