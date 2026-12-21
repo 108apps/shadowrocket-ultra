@@ -1,32 +1,33 @@
 # Выборочный DIRECT для российских приложений.
 # Публичные сервисы определения IP исключены из списка.
-# RULE-SET,https://raw.githubusercontent.com/108apps/shadowrocket-ultra/refs/heads/main/build/rules/domains_ipchecker_ru.list,DIRECT
+# RULE-SET,https://raw.githubusercontent.com/108apps/shadowrocket-ultra/refs/heads/main/build/rules/domains-ipchecker-ru.list,DIRECT
 
 # proof
 # https://rks.global/files/research/russian_apps_search_for_vpn_ru.pdf
 
-# MAX
+# MAX — Yandex
 DOMAIN,ipv4-internet.yandex.net
 DOMAIN,ipv6-internet.yandex.net
+
+# Yandex
 DOMAIN,ipv4.internet.yandex.net
 DOMAIN,ipv6.internet.yandex.net
-DOMAIN,ip.mail.ru
 
-# mail.ru
+# MAX, Mail.ru
 DOMAIN,ip.mail.ru
 DOMAIN,v6ip.mail.ru
 
-# 2ГИС, Ozon, Yandex
-DOMAIN,ping.ozon.kz
-DOMAIN,eu.2gis.com
+# 2ГИС
 DOMAIN,relay-api.eu.2gis.com
+
+# Yandex Passport
 DOMAIN,mobileproxy.passport.yandex.net
 
 # X5 Group — требуется уточнить поддомены
 # DOMAIN-SUFFIX,x5static.net
 
 # Дополнительные сервисы — требуется подтверждение
-# DOMAIN,2ip.ru
-# DOMAIN,api.sypexgeo.net
-# DOMAIN,ip.nic.ru
+# DOMAIN,v4ip.mail.ru
+# DOMAIN,ping.ozon.kz
+# DOMAIN,eu.2gis.com
 # DOMAIN,geoip.noc.gov.ru

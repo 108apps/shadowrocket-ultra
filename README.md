@@ -17,7 +17,7 @@ Unmatched connections use the proxy (`FINAL,PROXY`).
 ### Experimental
 
 These experimental configurations may be unstable.<br>
-— 108apps-geo-develop.conf (develop-next);<br>
+— 108apps-geo-develop.conf (develop-next) uses [domains-ipchecker-ru.list](build/rules/domains-ipchecker-ru.list) for selected Russian app endpoints;<br>
 — (draft)108apps-geo-blocked.conf (unstable).
 
 ### Sources
