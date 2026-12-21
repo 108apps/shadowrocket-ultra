@@ -5,9 +5,9 @@ flowchart TD
         P["P3TERX"] -.-> MM["MaxMind GeoLite2<br/>Country · MMDB"] --> SR
     end
 
-    subgraph KG["KeeneticOS 5.2.2"]
+    subgraph KG["KeeneticOS"]
         direction TB
-        Z["zerikc/router"] --> TXT["TXT<br/>Домены"] --> K["KeeneticOS 5.2.2"]
+        Z["zerikc/router"] --> TXT["TXT<br/>Домены"] --> K["KeeneticOS"]
         Z --> BAT["BAT<br/>Подсети IPv4"] --> K
     end
 

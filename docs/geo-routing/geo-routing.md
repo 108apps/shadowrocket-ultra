@@ -1,6 +1,6 @@
 # Маршрутизация по доменам и IP-адресам
 
-Для **KeeneticOS 5.2.2** основной вариант — готовые списки и штатный веб-интерфейс.
+Для **KeeneticOS** основной вариант — готовые списки и штатный веб-интерфейс.
 Обновление ручное.
 Собственные скрипты, Entware и отдельный сервер не требуются.
 
@@ -46,7 +46,7 @@ flowchart TD
     subgraph CLIENTS["Клиенты"]
         X3["Xray в 3x-ui"]
         SR["Shadowrocket"]
-        KN["KeeneticOS 5.2.2"]
+        KN["KeeneticOS"]
     end
 
     V --> XT
@@ -113,9 +113,9 @@ flowchart TD
         P["P3TERX"] -.-> MM["MaxMind GeoLite2<br/>Country · MMDB"] --> SR
     end
 
-    subgraph KG["KeeneticOS 5.2.2"]
+    subgraph KG["KeeneticOS"]
         direction TB
-        Z["zerikc/router"] --> TXT["TXT<br/>Домены"] --> K["KeeneticOS 5.2.2"]
+        Z["zerikc/router"] --> TXT["TXT<br/>Домены"] --> K["KeeneticOS"]
         Z --> BAT["BAT<br/>Подсети IPv4"] --> K
     end
 
@@ -464,7 +464,7 @@ flowchart TD
 
 Списки разных платформ могут отличаться по составу, времени обновления и обработке поддоменов.
 Совместимость Surge Geosite с Shadowrocket и автоматическое обновление списков
-на KeeneticOS 5.2.2 требуют проверки на устройствах.
+на KeeneticOS требуют проверки на устройствах.
 
 ---
 
