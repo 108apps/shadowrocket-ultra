@@ -1,6 +1,6 @@
 # Выборочный DIRECT для российских приложений.
 # Публичные сервисы определения IP исключены из списка.
-# RULE-SET,https://raw.githubusercontent.com/108apps/shadowrocket-ultra/refs/heads/main/build/rules/domains-ipchecker-ru.list,DIRECT
+# RULE-SET,https://raw.githubusercontent.com/108apps/shadowrocket-ultra/main/build/rules/domains-ipchecker-ru.list,DIRECT
 
 # proof
 # https://rks.global/files/research/russian_apps_search_for_vpn_ru.pdf

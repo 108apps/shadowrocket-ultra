@@ -22,8 +22,8 @@ Unmatched connections use the proxy (`FINAL,PROXY`).
 — [108apps-extended.conf][extension] extended profile, import separately.
 
 [docs]:      docs/
-[profile]:   https://raw.githubusercontent.com/108apps/shadowrocket-ultra/refs/heads/main/build/108apps-geo-prod.conf
-[extension]: https://raw.githubusercontent.com/108apps/shadowrocket-ultra/refs/heads/main/build/108apps-extended.conf
+[profile]:   https://raw.githubusercontent.com/108apps/shadowrocket-ultra/main/build/108apps-geo-prod.conf
+[extension]: https://raw.githubusercontent.com/108apps/shadowrocket-ultra/main/build/108apps-extended.conf
 
 — `src/108apps-develop-next.conf` experimental configuration, may be unstable.
 
